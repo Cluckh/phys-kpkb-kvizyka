@@ -1,7 +1,6 @@
-// Окремий service worker для гри: його scope (/destiny/kvizyka/) вужчий за scope
-// рандомайзера, тож сторінки гри обслуговує саме він, а не cache-first воркер із кореня.
+// Service worker Квізики (scope /phys-kpkb-kvizyka/).
 // Стратегія network-first: оновлення видно одразу, кеш — лише на випадок офлайну.
-const CACHE = 'kvizyka-v1';
+const CACHE = 'kvizyka-v2';
 const ASSETS = ['./', './index.html', './questions.js', './qrcode.js', './mqtt.min.js', './relay.js', './manifest.json', './icon.svg', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
