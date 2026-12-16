@@ -183,6 +183,21 @@ input:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(127,211,255,.2)}
 .ed-top{display:flex;gap:16px;align-items:center}
 .ed-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
 .ed-side .chip{align-self:flex-start}
+.real{margin-top:14px}
+.real .lbl i{font-style:normal;text-transform:none;letter-spacing:0;font-weight:700;opacity:.8}
+.gchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.gchips button{border:3px solid transparent;border-radius:12px;background:var(--well);color:var(--cream);font-weight:800;font-size:14px;padding:8px 4px;transition:border-color .2s,background .2s}
+.gchips button.on{border-color:var(--ice,#7fd3ff);background:var(--panel-2)}
+.gchips button.none{grid-column:span 2;color:var(--muted);font-size:13px}
+#edSt{width:100%;margin-top:8px;border:3px solid var(--line);background:var(--well);color:var(--cream);border-radius:14px;padding:11px 12px;font:inherit;font-weight:700;font-size:15px}
+#edSt.empty{color:var(--muted)}
+.real-line{font-weight:800;color:var(--ice,#7fd3ff);font-size:14px}
+.who-list{display:flex;flex-direction:column;gap:6px;margin:10px 0 14px;max-height:52vh;overflow:auto}
+.who-row{display:flex;align-items:center;gap:10px;background:var(--well);border-radius:14px;padding:8px 10px}
+.who-row .wt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:14px}
+.who-row .wt b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who-row .wr{font-weight:800;font-size:13px;color:var(--muted);white-space:nowrap}
+.who-row .warn{color:var(--gold);font-weight:800}
 .tabs{display:flex;gap:6px;margin:16px 0 12px;background:var(--well);padding:5px;border-radius:16px}
 .tabs button{flex:1;border:0;background:transparent;padding:9px 4px;border-radius:12px;font-size:13px;font-weight:800;color:var(--muted);transition:background .25s var(--ease),color .25s}
 .tabs button.on{background:var(--panel-2);color:var(--cream);box-shadow:0 3px 0 var(--shadow)}
@@ -266,6 +281,10 @@ button.pchip{cursor:pointer}
 .opt.sel{border-color:#fff;transform:scale(1.02);box-shadow:0 5px 0 var(--cd),0 0 0 4px rgba(255,255,255,.35)}
 .opt:disabled{cursor:default}
 .opts.locked .opt:not(.sel){filter:saturate(.35) brightness(.7)}
+.opts.picked .opt:not(.sel){filter:saturate(.55) brightness(.8)}
+.pick-msg{text-align:center;padding:6px 4px 2px;display:flex;flex-direction:column;gap:2px}
+.pick-msg b{font-weight:800;color:var(--gold)}
+.pick-msg small{color:var(--muted);font-weight:700;font-size:13px}
 .opt.gone{opacity:.12;transform:scale(.94);pointer-events:none}
 .opt .votes{display:flex;flex:none}
 .opt .votes .ava{margin-left:-8px;border-color:rgba(12,21,48,.6)}
@@ -535,6 +554,7 @@ const LETTERS = ['А', 'Б', 'В', 'Г'];
 const MAX_PLAYERS = 80;
 const INTRO_MS = 2600;
 const REVEAL_MS = 15000;
+const LAST_CALL_MS = 4000;   // скільки ще чекати, коли всі вже відповіли (можна передумати)
 const DRAFT_MS = 30000;
 const COUNTS = [10, 15, 20, 25, 30];
 const TIMERS = [15, 20, 30, 45, 60];
@@ -675,9 +695,45 @@ function closeSheet() {
   sheetTimer = setTimeout(() => sh.classList.add('hidden'), 300);
 }
 
+/* ---------- групи й студенти (зі сховища рейтингу gamma, як у грі delta) ---------- */
+const GROUPS_URLS = [
+  'https://cluckh.github.io/phys-kpkb-gamma/data.json',
+  'https://raw.githubusercontent.com/Cluckh/phys-kpkb-gamma/main/data.json',
+];
+let GROUPS = store.get('groups', null);   // кеш: якщо інтернет підведе, списки все одно є
+let groupsReq = null;
+function loadGroups() {
+  if (groupsReq) return groupsReq;
+  groupsReq = (async () => {
+    for (const url of GROUPS_URLS) {
+      try {
+        const res = await fetch(url + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const list = (data.groups || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map((g) => ({
+          id: String(g.id), name: String(g.name),
+          st: (g.students || []).map((x) => ({ id: String(x.id), name: String(x.name) })).sort((a, b) => a.name.localeCompare(b.name, 'uk')),
+        }));
+        if (list.length) { GROUPS = list; store.set('groups', list); return list; }
+      } catch (e) { /* наступне джерело */ }
+    }
+    return GROUPS;
+  })();
+  groupsReq.then((g) => { if (!g) groupsReq = null; });   // не вдалося — наступного разу спробуємо знову
+  return groupsReq;
+}
+// хто це насправді: { g, gid, n, sid } або null. Бачить лише ведучий.
+function realOf(p) {
+  const g = p && p.g, st = p && p.st;
+  if (!g || !g.id) return null;
+  return { gid: String(g.id).slice(0, 40), g: String(g.name || '').slice(0, 12), sid: st && st.id ? String(st.id).slice(0, 40) : '', n: st && st.name ? String(st.name).slice(0, 60) : '' };
+}
+const realText = (r) => (r ? 'гр. ' + r.g + (r.n ? ' · ' + r.n : '') : '');
+
 /* ---------- редактор героя ---------- */
 function mountEditor(root, profile) {
   const p = { nick: profile.nick || '', avatar: Object.assign(randomAvatar(), profile.avatar || {}) };
+  let g = profile.g || null, st = profile.st || null;   // група й студент — необов'язково
   let tab = 'hat';
   root.innerHTML = `
     <div class="ed-top">
@@ -687,6 +743,11 @@ function mountEditor(root, profile) {
         <input type="text" id="edNick" maxlength="16" autocomplete="off" placeholder="${esc(pick(NICKS))}">
         <button class="chip" id="edRand" type="button">🎲 Навмання</button>
       </div>
+    </div>
+    <div class="real" id="edReal">
+      <div class="lbl">Група і прізвище <i>необов'язково · бачить лише вчитель</i></div>
+      <div class="gchips" id="edGroups"></div>
+      <select id="edSt" class="hidden" aria-label="Прізвище"></select>
     </div>
     <div class="tabs" id="edTabs">
       <button data-t="hat" class="on" type="button">Шапка</button><button data-t="face" type="button">Обличчя</button>
@@ -726,8 +787,39 @@ function mountEditor(root, profile) {
     if (!nick.value.trim()) nick.placeholder = pick(NICKS);
     drawAva(true); drawGrid();
   });
-  drawAva(false); drawGrid();
-  return () => ({ nick: (nick.value.trim() || nick.placeholder).slice(0, 16), avatar: clone(p.avatar) });
+  const drawReal = () => {
+    const box = $('#edGroups', root), sel = $('#edSt', root);
+    if (!box) return;
+    if (!GROUPS) {
+      box.innerHTML = `<span class="hint">${groupsReq ? 'Завантажую списки груп…' : 'Списки груп не завантажились — грай з ніком.'}</span>`;
+      sel.classList.add('hidden');
+      return;
+    }
+    box.innerHTML = GROUPS.map((x) => `<button type="button" data-g="${esc(x.id)}" class="${g && g.id === x.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')
+      + `<button type="button" data-g="" class="none ${g ? '' : 'on'}">без групи</button>`;
+    const grp = g && GROUPS.find((x) => x.id === g.id);
+    sel.classList.toggle('hidden', !grp);
+    if (grp) {
+      sel.innerHTML = `<option value="">— обери себе зі списку —</option>` + grp.st.map((x) => `<option value="${esc(x.id)}" ${st && st.id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+      sel.classList.toggle('empty', !st);
+    }
+  };
+  $('#edGroups', root).addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-g]'); if (!b) return;
+    const grp = GROUPS && GROUPS.find((x) => x.id === b.dataset.g);
+    if (!grp) { g = null; st = null; }
+    else if (!g || g.id !== grp.id) { g = { id: grp.id, name: grp.name }; st = null; }
+    drawReal();
+  });
+  $('#edSt', root).addEventListener('change', (e) => {
+    const grp = g && GROUPS && GROUPS.find((x) => x.id === g.id);
+    const x = grp && grp.st.find((y) => y.id === e.target.value);
+    st = x ? { id: x.id, name: x.name } : null;
+    e.target.classList.toggle('empty', !st);
+  });
+  drawAva(false); drawGrid(); drawReal();
+  if (!GROUPS || !groupsReq) loadGroups().then(() => { if (root.isConnected) drawReal(); });
+  return () => ({ nick: (nick.value.trim() || nick.placeholder).slice(0, 16), avatar: clone(p.avatar), g, st });
 }
 
 /* ---------- QR-код ---------- */
@@ -915,7 +1007,7 @@ function renderHome() {
   }
   el.innerHTML = `${logoHTML(hasProf)}
     <div class="card invite"><div class="ico">🎟️</div><div>Код гри <b>${esc(CODE.toUpperCase())}</b>. ${hasProf ? 'Перевір свого героя й заходь!' : 'Створи свого героя й заходь!'}</div></div>
-    ${hasProf ? `<div class="card me-row" id="meRow">${ava(ME_PROFILE.avatar, 'md')}<div class="me-t"><small class="muted">Ти граєш як</small><b>${esc(ME_PROFILE.nick)}</b></div><button class="chip" id="meEdit" type="button">✏️ Змінити</button></div>` : ''}
+    ${hasProf ? `<div class="card me-row" id="meRow">${ava(ME_PROFILE.avatar, 'md')}<div class="me-t"><small class="muted">Ти граєш як</small><b>${esc(ME_PROFILE.nick)}</b>${realOf(ME_PROFILE) ? `<small class="muted">🎓 ${esc(realText(realOf(ME_PROFILE)))}</small>` : ''}</div><button class="chip" id="meEdit" type="button">✏️ Змінити</button></div>` : ''}
     <div class="card ${hasProf ? 'hidden' : ''}" id="editor"></div>
     <button class="btn" id="btnGo">Увійти в гру ➜</button>
     <button class="btn ghost small" id="btnBack" type="button">← Інший код</button>`;
@@ -999,7 +1091,7 @@ function stageKey() {
   switch (S.phase) {
     case 'lobby': return IS_HOST ? 'lobby|' + S.settings.mode + '|' + S.teams.length : 'lobby|' + t + '|' + (isCaptain(PID) ? 'c' : '') + '|' + S.settings.mode;
     case 'draft': return IS_HOST ? 'draft' : 'draft|' + (draftTurnPid() === PID ? 'me' : '') + '|' + t;
-    case 'question': return 'q' + S.game + ':' + S.qi + (IS_HOST ? '' : (S.q.answers[PID] ? 'a' : '') + '|' + t + (isCaptain(PID) ? 'c' : ''));
+    case 'question': return 'q' + S.game + ':' + S.qi + (IS_HOST ? '' : '|' + t + (isCaptain(PID) ? 'c' : ''));
     case 'reveal': return 'r' + S.game + ':' + S.qi;
     default: return S.phase + '|' + S.game;
   }
@@ -1180,7 +1272,7 @@ function playerSheet(pid) {
   if (teams && !inTeams && S.phase === 'lobby') acts += `<button class="btn gold" data-a="cap">${S.caps.includes(pid) ? '✖ Зняти з капітанів' : '👑 Зробити капітаном'}</button>`;
   if (inTeams && t >= 0 && S.teams[t].cap !== pid) acts += `<button class="btn gold" data-a="makecap">👑 Зробити капітаном ${TS(S.teams[t].s).e}</button>`;
   if (inTeams) acts += `<div class="lbl" style="margin-top:4px">Перевести в команду</div><div class="row">${S.teams.map((x, ti) => ti === t ? '' : `<button class="btn ghost small" data-a="move" data-t="${ti}">${TS(x.s).e} ${TS(x.s).n}</button>`).join('')}</div>`;
-  openSheet(`<div class="who">${ava(p.avatar, 'md')}<div><b>${nickOf(pid)}</b><div class="muted">${isOnline(pid) ? '🟢 у грі' : '💤 не на зв’язку'}${inTeams && t >= 0 ? ` · ${TS(S.teams[t].s).e} ${TS(S.teams[t].s).n}` : ''}</div></div></div>
+  openSheet(`<div class="who">${ava(p.avatar, 'md')}<div><b>${nickOf(pid)}</b>${p.real ? `<div class="real-line">🎓 ${esc(realText(p.real))}</div>` : ''}<div class="muted">${isOnline(pid) ? '🟢 у грі' : '💤 не на зв’язку'}${inTeams && t >= 0 ? ` · ${TS(S.teams[t].s).e} ${TS(S.teams[t].s).n}` : ''}</div></div></div>
     ${acts}<button class="btn ghost small" data-a="kick">🚫 Видалити з гри</button><button class="btn ghost small" data-a="close">Закрити</button>`, (b) => {
     b.onclick = (e) => {   // саме onclick: тіло шторки одне на всіх, addEventListener накопичував би обробники
       const x = e.target.closest('[data-a]'); if (!x) return;
@@ -1296,6 +1388,7 @@ function hostFinal(st) {
   st.innerHTML = finalHTML(true);
   const a = $('#btnAgain', st); if (a) a.onclick = () => dispatch({ k: 'start' });
   const l = $('#btnLobby', st); if (l) l.onclick = () => dispatch({ k: 'lobby' });
+  const w = $('#btnWho', st); if (w) w.onclick = openWhoSheet;
   celebrate();
 }
 function finalHTML(host) {
@@ -1329,7 +1422,7 @@ function finalHTML(host) {
     ${acc && P(acc).right ? `<div class="award">🎯 <span>Найбільше правильних</span><b>${nickOf(acc)} · ${P(acc).right} з ${S.plan.length}</b></div>` : ''}
     ${streak && (P(streak).best || 0) >= 3 ? `<div class="award">🔥 <span>Найдовша серія</span><b>${nickOf(streak)} · ${P(streak).best}</b></div>` : ''}
     ${!host && S.players[PID] ? `<div class="award">🙋 <span>Твій результат</span><b>${P(PID).right || 0} з ${S.plan.length} правильно</b></div>` : ''}</div>`;
-  const actions = host ? `<div class="hact"><button class="btn green" id="btnAgain">🔄 Ще одна гра</button><button class="btn ghost small" id="btnLobby">⚙️ До налаштувань</button></div>`
+  const actions = host ? `<div class="hact"><button class="btn green" id="btnAgain">🔄 Ще одна гра</button><button class="btn ghost small" id="btnWho">📋 Хто є хто · для журналу</button><button class="btn ghost small" id="btnLobby">⚙️ До налаштувань</button></div>`
     : `<div class="status"><span class="dots"><i></i><i></i><i></i></span> Ведучий може запустити ще одну гру</div>`;
   if (host) return `<div class="stage-head" style="align-items:center;text-align:center"><span class="tag hot">Гру завершено</span><h2 style="font-size:clamp(26px,3vw,48px)">${title}</h2></div>
     <div class="hfinal"><div class="screen" style="gap:14px">${pod}${awards}</div><div class="screen" style="gap:14px">${list}${actions}</div></div>`;
@@ -1427,12 +1520,29 @@ function fiftyAvailable() {
   if (teamsOn()) { const t = S.teams[myTeam()]; return !!t && t.cap === PID && !t.fifty; }
   return !P(PID).fifty;
 }
+// Мій вибір у поточному питанні. Телефон пам'ятає його сам: стан від ведучого може на мить відставати.
+let PICK = null;   // { key, i, n, iv }
+const qKey = () => S.game + ':' + S.qi;
+function myPick() {
+  const mine = S.q && S.q.answers[PID];
+  const local = PICK && PICK.key === qKey() ? PICK : null;
+  if (local && (!mine || (mine.n || 1) <= local.n)) return local;
+  return mine ? { i: mine.i, n: mine.n || 1 } : null;
+}
+function pickMsgHTML(pk) {
+  if (!pk) return '';
+  const advisor = teamsOn() && S.settings.vote === 'captain' && !isCaptain(PID);
+  const head = advisor ? '💬 Порада капітану' : '✅ Твоя відповідь';
+  const tail = S.q.allIn ? '⏳ Усі відповіли — ще мить, щоб передумати' : 'Передумав? Тисни інший варіант, поки йде час';
+  return `<b>${head}: ${LETTERS[pk.i]}</b><small>${tail}</small>`;
+}
 function guestQuestion(st) {
   const q = S.q, [ce, cn] = CATS[q.cat] || ['⚛️', 'Фізика'];
-  const mine = q.answers[PID];
+  if (PICK && PICK.key !== qKey()) { clearInterval(PICK.iv); PICK = null; }
+  const pk = myPick();
   const teams = teamsOn(), t = myTeam();
   const advisor = teams && S.settings.vote === 'captain' && !isCaptain(PID);
-  const showFifty = !mine && (teams ? isCaptain(PID) : true);
+  const showFifty = teams ? isCaptain(PID) : true;
   st.innerHTML = `
     <div class="card intro" id="intro"><div class="i-num">Питання ${S.qi + 1} з ${S.plan.length}</div><div class="i-cat">${ce}</div><div class="i-name">${cn}</div>
       <div class="diff">${stars(q.d)}</div>${q.super ? `<div class="super-tag">⚡ Супер-питання · ×${q.mult}</div>` : q.final ? '<div class="final-tag">🔥 Фінальне · ×2</div>' : ''}</div>
@@ -1442,30 +1552,47 @@ function guestQuestion(st) {
       <div class="timerrow"><div class="timer" id="timer"><i></i></div><div class="tsec" id="tsec">${S.settings.timer}</div></div>
       <div class="card"><div class="qtext">${esc(q.text)}</div></div>
       ${teams && t >= 0 ? `<div class="tvote" id="tvote"></div>` : ''}
-      <div class="opts ${mine ? 'locked' : ''}" id="opts">${q.options.map((o, i) => `<button class="opt ${mine && mine.i === i ? 'sel' : ''}" data-i="${i}" style="${OPT[i][0]}" ${mine ? 'disabled' : ''}>
+      <div class="opts ${pk ? 'picked' : ''}" id="opts">${q.options.map((o, i) => `<button class="opt ${pk && pk.i === i ? 'sel' : ''}" data-i="${i}" style="${OPT[i][0]}">
         <span class="let">${LETTERS[i]}</span><span class="tx">${esc(o)}</span><span class="votes"></span></button>`).join('')}</div>
-      ${mine ? `<div class="locked-msg pop">${advisor ? '💬 Порада надіслана капітану' : '🔒 Відповідь прийнято'} — дивись на екран</div>` : advisor ? '<p class="hint center">Твій голос — порада капітану. Вирішує 👑 капітан.</p>' : ''}
+      <div class="pick-msg ${pk ? '' : 'hidden'}" id="pickMsg">${pickMsgHTML(pk)}</div>
+      ${advisor ? '<p class="hint center">Твій голос — порада капітану. Вирішує 👑 капітан.</p>' : ''}
     </div>`;
-  if (!mine) {
-    $('#opts', st).onclick = (e) => {
-      const b = e.target.closest('.opt'); if (!b || b.disabled || b.classList.contains('gone')) return;
-      if (hostNow() < q.startAt) return;
-      const i = +b.dataset.i;
-      b.classList.add('sel'); $('#opts', st).classList.add('locked');
-      $$('.opt', st).forEach((x) => (x.disabled = true));
-      vibrate(15);
-      const gi = S.game, qi = S.qi;
-      act({ k: 'answer', i, ms: Math.max(0, Math.round(hostNow() - q.startAt)) }, () => S.game !== gi || S.qi !== qi || S.phase !== 'question' || !!S.q.answers[PID]);
-    };
-  }
+  $('#opts', st).onclick = (e) => {
+    const b = e.target.closest('.opt'); if (!b || b.classList.contains('gone')) return;
+    if (S.phase !== 'question' || hostNow() < q.startAt || hostNow() > S.q.endAt + 300) return;
+    const i = +b.dataset.i, cur = myPick();
+    if (cur && cur.i === i) return;
+    const gi = S.game, qi = S.qi, n = (cur ? cur.n : 0) + 1;
+    if (PICK) clearInterval(PICK.iv);   // старий вибір більше не повторюємо
+    PICK = { key: qKey(), i, n, iv: 0 };
+    showPick();
+    vibrate(cur ? [8, 30, 8] : 15);
+    PICK.iv = act({ k: 'answer', i, n, ms: Math.max(0, Math.round(hostNow() - q.startAt)) },
+      () => S.game !== gi || S.qi !== qi || S.phase !== 'question' || (!!S.q.answers[PID] && (S.q.answers[PID].n || 1) >= n));
+  };
   const f = $('#btnFifty', st);
   if (f) f.onclick = () => { if (fiftyAvailable()) { f.disabled = true; const k = fiftyKey(); act({ k: 'fifty' }, () => S.phase !== 'question' || !!(S.q.fifty && S.q.fifty[k])); } };
   const sk = 'sq:' + CODE;
   if (q.super && store.get(sk, '') !== S.game + ':' + S.qi) { store.set(sk, S.game + ':' + S.qi); Sound.sfx('super'); vibrate([20, 30, 20]); }
 }
+function showPick() {
+  const st = $('#stage'), pk = myPick();
+  const box = $('#opts', st); if (!box) return;
+  box.classList.toggle('picked', !!pk);
+  $$('.opt', box).forEach((b) => b.classList.toggle('sel', !!pk && pk.i === +b.dataset.i));
+  const m = $('#pickMsg', st);
+  if (m) {
+    const h = pickMsgHTML(pk);
+    if (m.dataset.h !== h) {
+      m.dataset.h = h; m.innerHTML = h; m.classList.toggle('hidden', !pk);
+      m.classList.remove('pop'); void m.offsetWidth; m.classList.add('pop');
+    }
+  }
+}
 function patchGuestQuestion() {
   const st = $('#stage');
   const q = S.q;
+  showPick();
   const gone = (q.fifty && q.fifty[fiftyKey()]) || [];
   $$('#opts .opt', st).forEach((b) => b.classList.toggle('gone', gone.includes(+b.dataset.i)));
   const f = $('#btnFifty', st); if (f && !fiftyAvailable()) f.disabled = true;
@@ -1546,7 +1673,7 @@ function tick() {
     const inIntro = now < q.startAt;
     intro.classList.toggle('hidden', !inIntro);
     if (wrap.classList.contains('show') === inIntro) wrap.classList.toggle('show', !inIntro);
-    const total = q.endAt - q.startAt;
+    const total = q.dur || (q.endAt - q.startAt);   // endAt може скоротитися («усі відповіли»), шкала від цього не стрибає
     const left = Math.max(0, Math.min(total, q.endAt - now));
     const secs = Math.ceil(left / 1000), low = secs <= 5;
     if (IS_HOST) {
@@ -1581,11 +1708,13 @@ function openMenu() {
     const inGame = S.phase === 'question' || S.phase === 'reveal';
     openSheet(`<h3>Меню ведучого</h3>
       <button class="btn ice" id="mQR">📱 Показати QR-код</button>
+      ${S.order.length ? '<button class="btn ghost" id="mWho">📋 Хто є хто · для журналу</button>' : ''}
       <div class="row"><button class="btn ghost small" id="mMusic">${Sound.musicOn ? '🎵 Музика: так' : '🔇 Музика: ні'}</button><button class="btn ghost small" id="mSfx">${Sound.sfxOn ? '🔔 Звуки: так' : '🔕 Звуки: ні'}</button></div>
       ${inGame ? '<button class="btn ghost" id="mEnd">🏁 Завершити гру й показати результати</button>' : ''}
       ${S.phase !== 'lobby' ? '<button class="btn ghost" id="mLobby">⚙️ Повернутися до налаштувань</button>' : ''}
       <button class="btn ghost" id="mClose">🚪 Закрити кімнату</button>`, (b) => {
       $('#mQR', b).onclick = showQRSheet;
+      const who = $('#mWho', b); if (who) who.onclick = openWhoSheet;
       $('#mMusic', b).onclick = (e) => { Sound.init(); Sound.setMusic(!Sound.musicOn); store.set('musicH', Sound.musicOn); e.currentTarget.textContent = Sound.musicOn ? '🎵 Музика: так' : '🔇 Музика: ні'; renderTop(); };
       $('#mSfx', b).onclick = (e) => { Sound.sfxOn = !Sound.sfxOn; store.set('sfx', Sound.sfxOn); e.currentTarget.textContent = Sound.sfxOn ? '🔔 Звуки: так' : '🔕 Звуки: ні'; };
       const end = $('#mEnd', b); if (end) end.onclick = () => { if (confirm('Завершити гру й показати результати?')) { closeSheet(); dispatch({ k: 'end' }); } };
@@ -1609,12 +1738,39 @@ function openMenu() {
     $('#mLeave', b).onclick = () => { if (confirm('Вийти з гри?')) { closeSheet(); leaveRoom(); } };
   });
 }
+// Для вчителя: нік → група й прізвище, з результатом. Можна скопіювати в таблицю.
+function openWhoSheet() {
+  const solo = !teamsOn();
+  const asked = S.phase === 'final' ? S.plan.length : S.phase === 'reveal' ? S.qi + 1 : S.phase === 'question' ? S.qi : 0;   // скільки питань уже закрито
+  const played = asked > 0;
+  const rows = S.order.map((pid) => ({ pid, p: P(pid), r: P(pid).real })).sort((a, b) =>
+    (a.r ? 0 : 1) - (b.r ? 0 : 1) || (a.r && b.r ? a.r.g.localeCompare(b.r.g, 'uk', { numeric: true }) || (a.r.n || '').localeCompare(b.r.n || '', 'uk') : 0) || a.p.nick.localeCompare(b.p.nick, 'uk'));
+  const sids = {};
+  rows.forEach((x) => { if (x.r && x.r.sid) sids[x.r.sid] = (sids[x.r.sid] || 0) + 1; });
+  const res = (p) => (played ? `${p.right || 0} з ${asked}${solo ? ' · ' + p.score : ''}` : '');
+  const known = rows.filter((x) => x.r && x.r.n).length;
+  const html = rows.map((x) => `<div class="who-row">${ava(x.p.avatar, 'xs')}<div class="wt"><b>${esc(x.p.nick)}</b>
+      <span class="${x.r ? '' : 'muted'}">${x.r ? esc(realText(x.r)) : 'без групи'}${x.r && x.r.sid && sids[x.r.sid] > 1 ? ' <span class="warn">⚠️ двоє обрали одне прізвище</span>' : ''}</span></div>
+      <span class="wr">${res(x.p)}</span></div>`).join('');
+  openSheet(`<h3>Хто є хто</h3><p class="hint">Обрали себе зі списку: <b>${known}</b> з ${rows.length}. Студентам ця таблиця не видна.</p>
+    <div class="who-list">${html || '<p class="hint">Поки нікого немає.</p>'}</div>
+    <button class="btn ice" id="wCopy">📋 Скопіювати для таблиці</button><button class="btn ghost small" id="wClose">Закрити</button>`, (b) => {
+    $('#wClose', b).onclick = closeSheet;
+    $('#wCopy', b).onclick = async () => {
+      const head = ['Група', 'Прізвище та ім’я', 'Нік'].concat(played ? ['Правильних', 'З питань'].concat(solo ? ['Очки'] : []) : []);
+      const lines = [head].concat(rows.map((x) => [x.r ? x.r.g : '', x.r ? x.r.n : '', x.p.nick].concat(played ? [x.p.right || 0, asked].concat(solo ? [x.p.score] : []) : [])));
+      const tsv = lines.map((l) => l.map((c) => String(c).replace(/[\t\n]/g, ' ')).join('\t')).join('\n');
+      try { await navigator.clipboard.writeText(tsv); toast('Скопійовано — встав у Google Таблицю 📋'); }
+      catch (e) { toast('Не вдалося скопіювати 😕'); }
+    };
+  });
+}
 function openProfileSheet() {
   openSheet(`<h3>Твій герой</h3><div id="sheetEd"></div><button class="btn" id="saveProf">Зберегти</button>`, (b) => {
     const get = mountEditor($('#sheetEd', b), ME_PROFILE || {});
     $('#saveProf', b).onclick = () => {
       ME_PROFILE = get(); store.set('profile', ME_PROFILE);
-      act({ k: 'profile', nick: ME_PROFILE.nick, avatar: ME_PROFILE.avatar });
+      act({ k: 'profile', nick: ME_PROFILE.nick, avatar: ME_PROFILE.avatar, g: ME_PROFILE.g || null, st: ME_PROFILE.st || null });
       closeSheet(); toast('Героя оновлено ✨');
     };
   });
@@ -1633,7 +1789,7 @@ function newState(code) {
   };
 }
 function newPlayer(p) {
-  return { nick: String(p.nick || 'Гравець').slice(0, 16), avatar: p.avatar || {}, score: 0, fifty: false, right: 0, streak: 0, best: 0, fast: null, t: -1 };
+  return { nick: String(p.nick || 'Гравець').slice(0, 16), avatar: p.avatar || {}, real: realOf(p), score: 0, fifty: false, right: 0, streak: 0, best: 0, fast: null, t: -1 };
 }
 const onlineList = () => S.order.filter(isOnline);
 /* Які питання вже були на цьому ноутбуці — щоб у наступних іграх не повторювались. */
@@ -1696,7 +1852,7 @@ function beginQuestion(s) {
   // правильну відповідь у стан не пишемо — її видно лише після завершення питання
   s.q = {
     id, d, cat, text, options: order.map((k) => opts[k]),
-    startAt: now + INTRO_MS, endAt: now + INTRO_MS + s.settings.timer * 1000,
+    startAt: now + INTRO_MS, endAt: now + INTRO_MS + s.settings.timer * 1000, dur: s.settings.timer * 1000,
     final, super: m > 1, mult: final ? Math.max(2, m) : m, answers: {}, fifty: {}, correct: null,
   };
   s.phase = 'question'; s.autoAt = 0; s.hold = false;
@@ -1743,6 +1899,14 @@ function closeQuestion(s) {
   }
   s.phase = 'reveal';
   s.autoAt = s.settings.advance === 'auto' ? Date.now() + REVEAL_MS : 0;
+}
+// Усі відповіли — питання не закривається миттєво: ще LAST_CALL_MS, щоб устигнути передумати.
+function lastCall(s) {
+  const q = s.q;
+  if (!q || q.allIn || !allAnswered(s)) return false;
+  q.allIn = true;
+  q.endAt = Math.min(q.endAt, Date.now() + LAST_CALL_MS);
+  return true;
 }
 function allAnswered(s) {
   const q = s.q;
@@ -1893,14 +2057,18 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
       return true;
     }
     case 'answer': {
-      if (!pl || s.phase !== 'question' || s.q.answers[pid]) return false;
+      // відповідь можна змінювати, поки йде час: рахується остання, і швидкість теж за нею.
+      // n — номер спроби з телефона: повтори й запізнілі старі відповіді не перезапишуть новішу.
+      if (!pl || s.phase !== 'question') return false;
+      const prev = s.q.answers[pid], n = Math.max(1, Math.floor(+a.n || 1));
+      if (prev && !(n > (prev.n || 1))) return false;
       const now = Date.now();
       if (now < s.q.startAt - 500 || now > s.q.endAt + 1500) return false;
       if (!(a.i >= 0 && a.i < 4)) return false;
       if (teamsOn() && pl.t < 0) return false;
       const total = s.settings.timer * 1000;
-      s.q.answers[pid] = { i: a.i, ms: now > s.q.endAt ? total : Math.min(total, Math.max(0, +a.ms || 0)) };
-      if (allAnswered(s)) { const qi = s.qi, g = s.game; setTimeout(() => { if (S.phase === 'question' && S.qi === qi && S.game === g) { closeQuestion(S); commit(); } }, 800); }
+      s.q.answers[pid] = { i: a.i, ms: now > s.q.endAt ? total : Math.min(total, Math.max(0, +a.ms || 0)), n };
+      lastCall(s);
       return true;
     }
     case 'fifty': {
@@ -1911,7 +2079,7 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
         if (!t || t.cap !== pid || t.fifty) return false;
         t.fifty = true; key = 't' + pl.t;
       } else {
-        if (pl.fifty || s.q.answers[pid]) return false;
+        if (pl.fifty) return false;
         pl.fifty = true; key = pid;
       }
       const c = correctOf(s.q);
@@ -1945,6 +2113,7 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
       if (!pl) return false;
       pl.nick = String(a.nick || '').slice(0, 16) || pl.nick;
       pl.avatar = a.avatar || pl.avatar;
+      pl.real = realOf(a);
       return true;
   }
   return false;
@@ -1984,6 +2153,7 @@ function act(a, done) {
     if (!S || !CODE || done() || ++n > 6) { clearInterval(iv); return; }
     Net.send({ t: 'act', a });
   }, 1500);
+  return iv;
 }
 const dispatch = (a) => act(a);
 let persistTimer = null;
@@ -1998,9 +2168,11 @@ function persist() {
 }
 // розсилаємо стан не частіше ніж раз на 200 мс: коли 30 людей відповідають за секунду, це береже мережу
 let bcastTimer = null, bcastLast = 0;
+// стан для телефонів: без груп і прізвищ (їх бачить лише ведучий)
+const pubState = () => JSON.parse(JSON.stringify(S, (k, v) => (k === 'real' ? undefined : v)));
 function broadcastState() {
   if (bcastTimer) return;
-  bcastTimer = setTimeout(() => { bcastTimer = null; bcastLast = Date.now(); Net.broadcast({ t: 'state', s: S }); }, Math.max(0, bcastLast + 200 - Date.now()));
+  bcastTimer = setTimeout(() => { bcastTimer = null; bcastLast = Date.now(); Net.broadcast({ t: 'state', s: pubState() }); }, Math.max(0, bcastLast + 200 - Date.now()));
 }
 function commit() {   // тільки ведучий
   S.v++;
@@ -2057,7 +2229,7 @@ const Net = {
       if (!this.conns.has(from)) { this.sendTo(from, { t: 'who' }); return; }
       this.conns.set(from, Date.now());
       if (m.t === 'ping') { if (m.s) this.sendTo(from, { t: 'pong', c: m.c, h: Date.now() }); return; }
-      if (m.t === 'act') { if (hostAct(from, m.a || {})) commit(); else this.sendTo(from, { t: 'state', s: S }); }
+      if (m.t === 'act') { if (hostAct(from, m.a || {})) commit(); else this.sendTo(from, { t: 'state', s: pubState() }); }
       return;
     }
     if (from !== 'host') return;
@@ -2073,7 +2245,7 @@ const Net = {
   dropGuest(pid) {
     if (!this.conns.delete(pid)) return;
     if (S && setOnline()) {
-      if (S.phase === 'question' && allAnswered(S)) closeQuestion(S);
+      if (S.phase === 'question') lastCall(S);
       commit();
     }
   },
@@ -2089,10 +2261,10 @@ const Net = {
       S.players[pid] = newPlayer(d.profile); S.order.push(pid);
       // запізнився, коли команди вже є, — у найменшу команду (під час драфту — у «вільні»)
       if (S.teams.length && S.phase !== 'draft') joinTeam(S, pid, smallestTeam(S));
-    } else { S.players[pid].nick = String(d.profile.nick || S.players[pid].nick).slice(0, 16); S.players[pid].avatar = d.profile.avatar || S.players[pid].avatar; }
+    } else { S.players[pid].nick = String(d.profile.nick || S.players[pid].nick).slice(0, 16); S.players[pid].avatar = d.profile.avatar || S.players[pid].avatar; S.players[pid].real = realOf(d.profile); }
     setOnline();
     commit();
-    this.sendTo(pid, { t: 'state', s: S });
+    this.sendTo(pid, { t: 'state', s: pubState() });
     if (!wasHere) Sound.sfx('join');
     if (!known && S.phase !== 'lobby') toast(`${esc(S.players[pid].nick)} приєднується 👋`);
   },
