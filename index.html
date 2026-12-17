@@ -189,6 +189,20 @@ input:focus{border-color:var(--ice);box-shadow:0 0 0 4px rgba(127,211,255,.2)}
 .gchips button{border:3px solid transparent;border-radius:12px;background:var(--well);color:var(--cream);font-weight:800;font-size:14px;padding:8px 4px;transition:border-color .2s,background .2s}
 .gchips button.on{border-color:var(--ice,#7fd3ff);background:var(--panel-2)}
 .gchips button.none{grid-column:span 2;color:var(--muted);font-size:13px}
+.gchips button.none.on{color:var(--cream)}
+.gchips .retry{grid-column:1/-1;justify-self:start;margin-top:4px}
+#editor.compact .ed-look{display:none}
+#editor.compact .real{margin-top:0}
+.real.need{animation:need .5s ease 2}
+.real.need #edSt.empty,.real.need .gchips button{border-color:var(--gold)}
+@keyframes need{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.real-ok{margin-top:8px;font-weight:800;color:var(--ice,#7fd3ff);font-size:14px}
+.nudge{display:flex;align-items:center;gap:12px}
+.nudge .ico{font-size:28px}
+.nudge>div:not(.ico){flex:1;min-width:0}
+.gchips .hint{grid-column:1/-1}
+.ed-look{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line)}
+#editor.compact .ed-look{display:none}
 #edSt{width:100%;margin-top:8px;border:3px solid var(--line);background:var(--well);color:var(--cream);border-radius:14px;padding:11px 12px;font:inherit;font-weight:700;font-size:15px}
 #edSt.empty{color:var(--muted)}
 .real-line{font-weight:800;color:var(--ice,#7fd3ff);font-size:14px}
@@ -699,15 +713,18 @@ function closeSheet() {
 const GROUPS_URLS = [
   'https://cluckh.github.io/phys-kpkb-gamma/data.json',
   'https://raw.githubusercontent.com/Cluckh/phys-kpkb-gamma/main/data.json',
+  'https://cdn.jsdelivr.net/gh/Cluckh/phys-kpkb-gamma@main/data.json',
 ];
 let GROUPS = store.get('groups', null);   // кеш: якщо інтернет підведе, списки все одно є
-let groupsReq = null;
+let groupsReq = null, groupsFailed = false;
 function loadGroups() {
   if (groupsReq) return groupsReq;
   groupsReq = (async () => {
-    for (const url of GROUPS_URLS) {
+    for (let round = 0; round < 2; round++) for (const url of GROUPS_URLS) {
+      const ctl = window.AbortController ? new AbortController() : null;
+      const tm = ctl && setTimeout(() => ctl.abort(), 8000);   // повільна мережа не має «вішати» вибір групи
       try {
-        const res = await fetch(url + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store' });
+        const res = await fetch(url + '?t=' + Math.floor(Date.now() / 600000), { cache: 'no-store', signal: ctl ? ctl.signal : undefined });
         if (!res.ok) continue;
         const data = await res.json();
         const list = (data.groups || []).slice().sort((a, b) => (a.order || 0) - (b.order || 0)).map((g) => ({
@@ -715,11 +732,11 @@ function loadGroups() {
           st: (g.students || []).map((x) => ({ id: String(x.id), name: String(x.name) })).sort((a, b) => a.name.localeCompare(b.name, 'uk')),
         }));
         if (list.length) { GROUPS = list; store.set('groups', list); return list; }
-      } catch (e) { /* наступне джерело */ }
+      } catch (e) { /* наступне джерело */ } finally { if (tm) clearTimeout(tm); }
     }
     return GROUPS;
   })();
-  groupsReq.then((g) => { if (!g) groupsReq = null; });   // не вдалося — наступного разу спробуємо знову
+  groupsReq.then((g) => { if (!g) { groupsReq = null; groupsFailed = true; } else groupsFailed = false; });   // не вдалося — наступного разу спробуємо знову
   return groupsReq;
 }
 // хто це насправді: { g, gid, n, sid } або null. Бачить лише ведучий.
@@ -734,9 +751,15 @@ const realText = (r) => (r ? 'гр. ' + r.g + (r.n ? ' · ' + r.n : '') : '');
 function mountEditor(root, profile) {
   const p = { nick: profile.nick || '', avatar: Object.assign(randomAvatar(), profile.avatar || {}) };
   let g = profile.g || null, st = profile.st || null;   // група й студент — необов'язково
+  let none = false;   // студент свідомо натиснув «без групи»
   let tab = 'hat';
   root.innerHTML = `
-    <div class="ed-top">
+    <div class="real" id="edReal">
+      <div class="lbl">Твоя група і прізвище <i>бачить лише вчитель</i></div>
+      <div class="gchips" id="edGroups"></div>
+      <select id="edSt" class="hidden" aria-label="Прізвище"></select>
+    </div>
+    <div class="ed-look"><div class="ed-top">
       <div class="ava xl" id="edAva"></div>
       <div class="ed-side">
         <label class="lbl" for="edNick">Твій нік</label>
@@ -744,16 +767,11 @@ function mountEditor(root, profile) {
         <button class="chip" id="edRand" type="button">🎲 Навмання</button>
       </div>
     </div>
-    <div class="real" id="edReal">
-      <div class="lbl">Група і прізвище <i>необов'язково · бачить лише вчитель</i></div>
-      <div class="gchips" id="edGroups"></div>
-      <select id="edSt" class="hidden" aria-label="Прізвище"></select>
-    </div>
     <div class="tabs" id="edTabs">
       <button data-t="hat" class="on" type="button">Шапка</button><button data-t="face" type="button">Обличчя</button>
       <button data-t="skin" type="button">Колір</button><button data-t="shirt" type="button">Светр</button>
     </div>
-    <div class="grid" id="edGrid"></div>`;
+    <div class="grid" id="edGrid"></div></div>`;
   const nick = $('#edNick', root);
   nick.value = p.nick;
   const avaEl = $('#edAva', root);
@@ -791,13 +809,19 @@ function mountEditor(root, profile) {
     const box = $('#edGroups', root), sel = $('#edSt', root);
     if (!box) return;
     if (!GROUPS) {
-      box.innerHTML = `<span class="hint">${groupsReq ? 'Завантажую списки груп…' : 'Списки груп не завантажились — грай з ніком.'}</span>`;
+      box.innerHTML = groupsReq && !groupsFailed ? '<span class="hint">Завантажую списки груп…</span>'
+        : '<span class="hint">Списки груп не завантажились. Перевір інтернет і спробуй ще раз (або грай лише з ніком).</span><button type="button" class="chip retry" id="edRetry">🔄 Спробувати ще раз</button>';
       sel.classList.add('hidden');
+      const r = $('#edRetry', box);
+      if (r) r.onclick = () => { loadGroups().then(() => { if (root.isConnected) drawReal(); }); drawReal(); };
       return;
     }
+    // збережене з минулої гри звіряємо з теперішніми списками (групу могли перейменувати, студента — прибрати)
+    let grp = g && GROUPS.find((x) => x.id === g.id);
+    if (g && !grp) { g = null; st = null; }
+    if (grp) { g = { id: grp.id, name: grp.name }; if (st) { const x = grp.st.find((y) => y.id === st.id); st = x ? { id: x.id, name: x.name } : null; } }
     box.innerHTML = GROUPS.map((x) => `<button type="button" data-g="${esc(x.id)}" class="${g && g.id === x.id ? 'on' : ''}">${esc(x.name)}</button>`).join('')
-      + `<button type="button" data-g="" class="none ${g ? '' : 'on'}">без групи</button>`;
-    const grp = g && GROUPS.find((x) => x.id === g.id);
+      + `<button type="button" data-g="" class="none ${!g && none ? 'on' : ''}">без групи</button>`;
     sel.classList.toggle('hidden', !grp);
     if (grp) {
       sel.innerHTML = `<option value="">— обери себе зі списку —</option>` + grp.st.map((x) => `<option value="${esc(x.id)}" ${st && st.id === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
@@ -807,19 +831,34 @@ function mountEditor(root, profile) {
   $('#edGroups', root).addEventListener('click', (e) => {
     const b = e.target.closest('button[data-g]'); if (!b) return;
     const grp = GROUPS && GROUPS.find((x) => x.id === b.dataset.g);
-    if (!grp) { g = null; st = null; }
-    else if (!g || g.id !== grp.id) { g = { id: grp.id, name: grp.name }; st = null; }
+    if (!grp) { g = null; st = null; none = true; }
+    else if (!g || g.id !== grp.id) { g = { id: grp.id, name: grp.name }; st = null; none = false; }
+    $('#edReal', root).classList.remove('need');
     drawReal();
+    if (grp && !st) setTimeout(() => { const s2 = $('#edSt', root); if (s2) s2.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 50);
   });
   $('#edSt', root).addEventListener('change', (e) => {
     const grp = g && GROUPS && GROUPS.find((x) => x.id === g.id);
     const x = grp && grp.st.find((y) => y.id === e.target.value);
     st = x ? { id: x.id, name: x.name } : null;
     e.target.classList.toggle('empty', !st);
+    if (st) $('#edReal', root).classList.remove('need');
   });
   drawAva(false); drawGrid(); drawReal();
   if (!GROUPS || !groupsReq) loadGroups().then(() => { if (root.isConnected) drawReal(); });
-  return () => ({ nick: (nick.value.trim() || nick.placeholder).slice(0, 16), avatar: clone(p.avatar), g, st });
+  const get = () => ({ nick: (nick.value.trim() || nick.placeholder).slice(0, 16), avatar: clone(p.avatar), g, st });
+  // Чого бракує, щоб учитель знав, хто це: '' — усе гаразд, 'group' — не обрано групу, 'student' — не обрано себе.
+  // Якщо списки не завантажились, не тримаємо студента: можна грати з ніком.
+  get.missing = () => (!GROUPS || none ? '' : !g ? 'group' : !st ? 'student' : '');
+  get.nudge = () => {
+    const m = get.missing(), box = $('#edReal', root);
+    if (!m) return false;
+    box.classList.remove('need'); void box.offsetWidth; box.classList.add('need');
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    toast(m === 'group' ? 'Обери свою групу 👆 (або «без групи»)' : 'Обери себе зі списку 👆');
+    return true;
+  };
+  return get;
 }
 
 /* ---------- QR-код ---------- */
@@ -1005,16 +1044,21 @@ function renderHome() {
     if (bb) bb.onclick = () => { location.hash = '#r=' + last; };
     return;
   }
+  // Нік і героя пам'ятаємо з минулих ігор, а групу й себе показуємо завжди: кожна нова гра — перевір і обери.
   el.innerHTML = `${logoHTML(hasProf)}
-    <div class="card invite"><div class="ico">🎟️</div><div>Код гри <b>${esc(CODE.toUpperCase())}</b>. ${hasProf ? 'Перевір свого героя й заходь!' : 'Створи свого героя й заходь!'}</div></div>
-    ${hasProf ? `<div class="card me-row" id="meRow">${ava(ME_PROFILE.avatar, 'md')}<div class="me-t"><small class="muted">Ти граєш як</small><b>${esc(ME_PROFILE.nick)}</b>${realOf(ME_PROFILE) ? `<small class="muted">🎓 ${esc(realText(realOf(ME_PROFILE)))}</small>` : ''}</div><button class="chip" id="meEdit" type="button">✏️ Змінити</button></div>` : ''}
-    <div class="card ${hasProf ? 'hidden' : ''}" id="editor"></div>
+    <div class="card invite"><div class="ico">🎟️</div><div>Код гри <b>${esc(CODE.toUpperCase())}</b>. ${hasProf ? 'Обери групу й себе зі списку — і заходь!' : 'Створи свого героя, обери групу й себе — і заходь!'}</div></div>
+    ${hasProf ? `<div class="card me-row" id="meRow">${ava(ME_PROFILE.avatar, 'md')}<div class="me-t"><small class="muted">Ти граєш як</small><b>${esc(ME_PROFILE.nick)}</b></div><button class="chip" id="meEdit" type="button">✏️ Нік і герой</button></div>` : ''}
+    <div class="card ${hasProf ? 'compact' : ''}" id="editor"></div>
     <button class="btn" id="btnGo">Увійти в гру ➜</button>
     <button class="btn ghost small" id="btnBack" type="button">← Інший код</button>`;
   const get = mountEditor($('#editor', el), ME_PROFILE || {});
   const me = $('#meEdit', el);
-  if (me) me.onclick = () => { $('#editor', el).classList.remove('hidden'); $('#meRow', el).classList.add('hidden'); };
-  $('#btnGo', el).onclick = () => { ME_PROFILE = get(); store.set('profile', ME_PROFILE); enterRoom(); };
+  if (me) me.onclick = () => { $('#editor', el).classList.remove('compact'); $('#meRow', el).classList.add('hidden'); };
+  let asked = false;   // нагадуємо про групу один раз; натиснув удруге — пускаємо як є
+  $('#btnGo', el).onclick = () => {
+    if (!asked && get.nudge()) { asked = true; return; }
+    ME_PROFILE = get(); store.set('profile', ME_PROFILE); enterRoom();
+  };
   $('#btnBack', el).onclick = () => { history.replaceState(null, '', location.pathname + location.search); CODE = null; S = null; renderHome(); };
 }
 
@@ -1464,11 +1508,14 @@ function guestLobby(st) {
       <h2>${nickOf(PID)}, ти в грі! 🎉</h2>
       ${cap ? '<span class="tag hot">👑 Ти капітан</span>' : ''}
       <p class="muted" style="margin:0">Дивись на великий екран — ведучий от-от почне.</p>
+      ${realOf(ME_PROFILE) ? `<div class="real-ok">🎓 ${esc(realText(realOf(ME_PROFILE)))}</div>` : ''}
       <button class="chip" id="edMe" type="button">✏️ Змінити героя</button>
     </div>
+    ${ME_PROFILE && !(realOf(ME_PROFILE) || {}).n ? `<div class="card nudge"><div class="ico">🎓</div><div><b>Обери групу й себе</b><div class="hint">Так учитель знатиме, кому зарахувати бали. Бачить лише вчитель.</div></div><button class="chip" id="edReal2" type="button">Обрати</button></div>` : ''}
     ${myTeamCard()}
     <div class="card"><div class="lbl">У грі <span id="gCount"></span></div><div class="people" id="gPeople"></div></div>`;
   $('#edMe', st).onclick = openProfileSheet;
+  const r2 = $('#edReal2', st); if (r2) r2.onclick = openProfileSheet;
 }
 function patchGuestLobby() {
   const st = $('#stage');
@@ -1768,10 +1815,13 @@ function openWhoSheet() {
 function openProfileSheet() {
   openSheet(`<h3>Твій герой</h3><div id="sheetEd"></div><button class="btn" id="saveProf">Зберегти</button>`, (b) => {
     const get = mountEditor($('#sheetEd', b), ME_PROFILE || {});
+    let asked = false;
     $('#saveProf', b).onclick = () => {
+      if (!asked && get.nudge()) { asked = true; return; }
       ME_PROFILE = get(); store.set('profile', ME_PROFILE);
       act({ k: 'profile', nick: ME_PROFILE.nick, avatar: ME_PROFILE.avatar, g: ME_PROFILE.g || null, st: ME_PROFILE.st || null });
       closeSheet(); toast('Героя оновлено ✨');
+      if (VIEW === 'room' && S && S.phase === 'lobby') { lastStageKey = null; renderRoom(); }
     };
   });
 }
@@ -2378,8 +2428,10 @@ function boot() {
   IS_HOST = !!store.get('hosted:' + code, false);
   S = store.get('state:' + code, null);
   if (S && S.code !== code) S = null;
-  if (IS_HOST || (ME_PROFILE && (S || j))) enterRoom();
-  else renderHome();
+  // Автоматично заходимо лише ведучого і того, хто вже є в цій грі (оновив сторінку посеред гри).
+  // Новий вхід за QR чи кодом завжди через екран входу: там студент обирає групу й себе.
+  if (IS_HOST || (ME_PROFILE && S && S.players && S.players[PID])) enterRoom();
+  else { loadGroups(); renderHome(); }
 }
 window.addEventListener('hashchange', boot);
 // ведучий оновив чи закрив вкладку — зберігаємо стан негайно, не чекаючи відкладеного запису
