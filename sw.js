@@ -1,6 +1,6 @@
 // Service worker Квізики (scope /phys-kpkb-kvizyka/).
 // Стратегія network-first: оновлення видно одразу, кеш — лише на випадок офлайну.
-const CACHE = 'kvizyka-v4';
+const CACHE = 'kvizyka-v5';
 const ASSETS = ['./', './index.html', './questions.js', './qrcode.js', './mqtt.min.js', './relay.js', './manifest.json', './icon.svg', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {

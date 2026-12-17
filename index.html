@@ -272,6 +272,63 @@ button.pchip{cursor:pointer}
 .tbadge{--tc:var(--red);display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-family:'Unbounded';font-size:13px;font-weight:700;
   background:color-mix(in srgb,var(--tc) 22%,transparent);border:2px solid var(--tc)}
 
+/* «Змагання»: картки команд у ведучого й вибір команди на телефоні */
+.tgrp{font-family:'Nunito';font-weight:800;font-size:.72em;color:var(--muted);margin-left:4px;white-space:nowrap}
+.cteams{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.cteam{gap:10px}
+.cteam .chip.mini{padding:5px 9px;font-size:13px;flex:none}
+.gchips.mini{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:5px}
+.gchips.mini button{font-size:13px;padding:6px 2px;background:var(--panel)}
+.gchips.mini button.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 30%,var(--panel))}
+.capsel{width:100%;border:3px solid var(--line);background:var(--panel);color:var(--cream);border-radius:12px;padding:8px 10px;font:inherit;font-weight:800;font-size:14px}
+.capsel.empty{color:var(--muted)}
+.capline{font-weight:800;font-size:14px}
+.addteam{border-style:dashed;--tc:var(--line);align-items:center;justify-content:center;min-height:120px;font-family:'Unbounded';font-size:16px;color:var(--muted);cursor:pointer;background:transparent}
+.addteam:hover{color:var(--cream)}
+.tpick{display:flex;flex-direction:column;gap:8px}
+.tp{--tc:var(--red);display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:3px solid transparent;border-radius:16px;background:var(--well);padding:10px 12px;color:var(--cream);transition:border-color .2s,background .2s,transform .2s var(--spring)}
+.tp .te{font-size:28px;line-height:1}
+.tp .tn{flex:1;min-width:0;display:flex;flex-direction:column}
+.tp .tn b{font-family:'Unbounded';font-size:16px}
+.tp .tn small{color:var(--muted);font-weight:800;font-size:13px}
+.tp .tc{font-weight:900;color:var(--muted);white-space:nowrap}
+.tp.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 22%,var(--well));transform:scale(1.02)}
+.tp:disabled{opacity:.45}
+.tp:active:not(:disabled){transform:scale(.97)}
+
+/* ---------- конкурс капітанів ---------- */
+.cx-intro{min-height:0;padding:10px 0}
+.cx-rules{max-width:900px;font-size:clamp(15px,1.4vw,22px);line-height:1.45;text-align:left}
+.cx-caps{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ccap{--tc:var(--red);display:flex;align-items:center;gap:10px;background:var(--well);border:3px solid var(--tc);border-radius:18px;padding:8px 14px 8px 8px;text-align:left}
+.ccap b{font-family:'Unbounded';font-size:clamp(14px,1.2vw,19px);display:block}
+.ccap small{color:var(--muted);font-weight:800}
+.scale{position:relative;height:calc(64px + var(--rows,1) * 50px);margin:8px 18px 4px}
+.scale.compact{height:calc(54px + var(--rows,1) * 40px);margin:14px 12px 2px}
+.scale .axis{position:absolute;left:0;right:0;bottom:30px;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ice),var(--gold))}
+.scale .tick{position:absolute;bottom:0;transform:translateX(-50%);font-size:clamp(11px,1vw,15px);font-weight:800;color:var(--muted);white-space:nowrap}
+.scale .tick::before{content:'';position:absolute;left:50%;bottom:22px;width:2px;height:12px;background:var(--line)}
+.scale .mk{position:absolute;bottom:calc(42px + var(--row) * 50px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0;animation:drop .6s var(--spring) both;z-index:2}
+.scale.compact .mk{bottom:calc(40px + var(--row) * 40px)}
+.scale .mk .me{width:clamp(30px,2.6vw,42px);height:clamp(30px,2.6vw,42px);border-radius:50%;display:grid;place-items:center;font-size:clamp(17px,1.5vw,24px);background:var(--well);border:3px solid var(--tc);box-shadow:0 4px 0 var(--shadow)}
+.scale .mk .mv{font-family:'Unbounded';font-weight:800;font-size:clamp(11px,.95vw,15px);background:var(--tc);color:var(--ink);border-radius:8px;padding:1px 6px;margin-bottom:3px;white-space:nowrap}
+.scale.compact .mk .me{width:28px;height:28px;font-size:15px;border-width:2px}
+.scale.compact .mk .mv{font-size:10px}
+.scale .ansl{position:absolute;top:0;bottom:30px;width:4px;margin-left:-2px;background:var(--gold);box-shadow:0 0 18px var(--gold);border-radius:4px;animation:ansin .7s var(--spring) both;z-index:1}
+.scale .ansl .av{position:absolute;top:-6px;left:50%;transform:translate(-50%,-100%);white-space:nowrap;font-family:'Unbounded';font-weight:800;font-size:clamp(13px,1.3vw,20px);background:var(--gold);color:var(--ink);padding:4px 10px;border-radius:10px;box-shadow:0 4px 0 var(--gold-d)}
+.scale.compact .ansl .av{font-size:11px;padding:2px 6px}
+.scale{margin-top:38px}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-60px) scale(.6)}}
+@keyframes ansin{from{opacity:0;transform:scaleY(0)}}
+.gainv{color:var(--green)}
+.est{display:flex;flex-direction:column;gap:10px}
+.estv{text-align:center;font-family:'Unbounded';font-size:20px}
+.estv b{font-size:34px;color:var(--gold)}
+.estrow{display:flex;align-items:center;gap:10px}
+.estrow input{flex:1;accent-color:var(--gold);height:34px}
+.estb{width:46px;height:46px;padding:0;font-size:24px;flex:none}
+.estsc{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--muted)}
+
 /* ---------- питання (телефон) ---------- */
 .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .diff{font-size:16px;letter-spacing:2px;color:var(--gold);font-weight:900}
@@ -334,6 +391,7 @@ button.pchip{cursor:pointer}
 .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:6px}
 .pod{display:flex;flex-direction:column;align-items:center;gap:6px;width:31%;min-width:0;position:relative}
 .pod .nm{font-family:'Unbounded';font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.pod small{font-size:12px;font-weight:800;margin-top:-4px}
 .pod .sc{font-family:'Unbounded';font-weight:800;color:var(--gold)}
 .pod .col{width:100%;border-radius:18px 18px 8px 8px;display:flex;justify-content:center;padding-top:10px;font-family:'Unbounded';font-weight:800;font-size:30px;color:var(--ink);
   box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 8px 0 var(--shadow);transform-origin:bottom center;animation:grow 1s var(--spring) both}
@@ -562,7 +620,12 @@ const NICKS = ['Сніжинка', 'Імпульс', 'Нейтрон', 'Манд
 const TEAM_STYLES = [
   { n: 'Олені', e: '🦌', c: '#ec4b43' }, { n: 'Сніжинки', e: '❄️', c: '#7fd3ff' }, { n: 'Ялинки', e: '🎄', c: '#3fb06c' },
   { n: 'Мандаринки', e: '🍊', c: '#ff9f3a' }, { n: 'Пінгвіни', e: '🐧', c: '#a487ff' }, { n: 'Пряники', e: '🍪', c: '#d9a066' },
+  { n: 'Сніговики', e: '⛄', c: '#e8f1ff' }, { n: 'Ельфи', e: '🧝', c: '#f06ba8' }, { n: 'Зорі', e: '⭐', c: '#f7c74a' }, { n: 'Бурульки', e: '🧊', c: '#4fd1c5' },
 ];
+const TEAM_MODES = ['teams', 'contest'];   // contest — «Змагання»: команди ведучий створює заздалегідь, студенти обирають свою
+const CAPT_MS = 30000;      // час капітана на одне питання конкурсу
+const CAPT_ROUNDS = 3;      // скільки питань у конкурсі капітанів
+const CAPT_PTS = [300, 150, 50], CAPT_BULL = 100;   // бали за 1–3 місце і бонус «в яблучко» (±5 %)
 const OPT = [['--c:var(--red);--cd:var(--red-d)', 'var(--red)'], ['--c:var(--ice);--cd:var(--ice-d)', 'var(--ice)'], ['--c:var(--green);--cd:var(--green-d)', 'var(--green)'], ['--c:var(--gold);--cd:var(--gold-d)', 'var(--gold)']];
 const LETTERS = ['А', 'Б', 'В', 'Г'];
 const MAX_PLAYERS = 80;
@@ -882,8 +945,12 @@ const P = (pid) => (S && S.players[pid]) || { nick: '…', avatar: {}, score: 0,
 const nickOf = (pid) => esc(P(pid).nick);
 const isOnline = (pid) => !!(S && S.online && S.online.includes(pid));
 const hostNow = () => Date.now() + (IS_HOST ? 0 : Net.offset);
-const teamsOn = () => S.settings.mode === 'teams' && S.teams.length > 0;
+const teamMode = () => !!S && TEAM_MODES.includes(S.settings.mode);
+const contestMode = () => !!S && S.settings.mode === 'contest';
+const teamsOn = () => teamMode() && S.teams.length > 0;
 const TS = (ti) => TEAM_STYLES[ti] || TEAM_STYLES[0];
+const tGrp = (t) => (t && t.gn && t.gn.length ? 'гр. ' + t.gn.join(', ') : '');   // до якої групи прив'язана команда (у «Змаганні»)
+const grpTag = (t) => (tGrp(t) ? ` <small class="tgrp">${esc(tGrp(t))}</small>` : '');
 const myTeam = () => (S && S.players[PID] ? S.players[PID].t : -1);
 const correctOf = (q) => q.options.indexOf(Q[q.id][3][0]);
 const joinURL = () => location.origin + location.pathname + location.search + '#r=' + CODE;
@@ -1118,7 +1185,7 @@ function renderRoom() {
   const first = show('room');
   renderTop();
   renderBanner();
-  Sound.duck(S.phase === 'question' || S.phase === 'reveal');
+  Sound.duck(S.phase === 'question' || S.phase === 'reveal' || S.phase === 'capt');
   const k = (IS_HOST ? 'H' : 'G') + stageKey();
   if (k !== lastStageKey || first) {
     lastStageKey = k;
@@ -1137,15 +1204,17 @@ function stageKey() {
     case 'draft': return IS_HOST ? 'draft' : 'draft|' + (draftTurnPid() === PID ? 'me' : '') + '|' + t;
     case 'question': return 'q' + S.game + ':' + S.qi + (IS_HOST ? '' : '|' + t + (isCaptain(PID) ? 'c' : ''));
     case 'reveal': return 'r' + S.game + ':' + S.qi;
+    case 'capt': return 'c' + S.game + ':' + S.cx.r + S.cx.st + (IS_HOST ? '' : '|' + t + (canCapt() ? 'c' : ''));
     default: return S.phase + '|' + S.game;
   }
 }
-const isCaptain = (pid) => S.settings.mode === 'teams' && (S.teams.length ? S.teams.some((t) => t.cap === pid) : S.caps.includes(pid));
+const isCaptain = (pid) => !!pid && teamMode() && (S.teams.length ? S.teams.some((t) => t.cap === pid) : S.caps.includes(pid));
 function renderTop() {
   const top = $('#top');
   const inGame = S.phase === 'question' || S.phase === 'reveal';
   let mid = '';
   if (inGame) mid = `<div class="prog"><b>${S.qi + 1}</b>/${S.plan.length}</div>`;
+  else if (S.phase === 'capt' && S.cx) mid = `<div class="prog">👑 <b>${S.cx.r + 1}</b>/${S.cx.ids.length}</div>`;
   let html;
   if (IS_HOST) {
     html = `<div class="brand"><span class="b-ico">${LOGO_SVG}</span><span class="disp">Квізика</span></div>
@@ -1193,10 +1262,10 @@ function pchip(pid, opt = {}) {
 }
 function teamHTML(ti, opt = {}) {
   const t = S.teams[ti], st = TS(t.s);
-  const mem = [t.cap, ...t.m.filter((p) => p !== t.cap)];
+  const mem = t.cap ? [t.cap, ...t.m.filter((p) => p !== t.cap)] : t.m;
   const many = t.m.length > 5;
   return `<div class="team ${opt.turn ? 'turn' : ''} ${many ? 'many' : ''}" style="--tc:${st.c}">
-    <div class="team-h"><span class="te">${st.e}</span><span class="tn">${st.n}</span><span class="tc">${t.m.length} ${plural(t.m.length, 'гравець', 'гравці', 'гравців')}</span></div>
+    <div class="team-h"><span class="te">${st.e}</span><span class="tn">${st.n}${grpTag(t)}</span><span class="tc">${t.m.length} ${plural(t.m.length, 'гравець', 'гравці', 'гравців')}</span></div>
     <div class="people">${mem.map((pid) => pchip(pid, { btn: opt.btn, size: many ? 'xxs' : 'xs' })).join('')}</div></div>`;
 }
 const teamsHTML = (opt = {}) => `<div class="teams">${S.teams.map((t, ti) => teamHTML(ti, Object.assign({}, opt, { turn: opt.turnTeam === ti }))).join('')}</div>`;
@@ -1210,7 +1279,7 @@ function leaderboard(limit, withGain) {
     const order = S.teams.map((t, ti) => ti).sort((a, b) => S.teams[b].score - S.teams[a].score);
     return `<div class="lb">${order.map((ti, k) => {
       const t = S.teams[ti], st = TS(t.s), g = withGain && tres[ti] ? tres[ti].pts : 0;
-      return `<div class="lrow ${ti === myTeam() ? 'me' : ''}" style="animation-delay:${k * 0.05}s"><span class="pos">${k + 1}</span><span class="te">${st.e}</span><span class="nm">${st.n}</span>
+      return `<div class="lrow ${ti === myTeam() ? 'me' : ''}" style="animation-delay:${k * 0.05}s"><span class="pos">${k + 1}</span><span class="te">${st.e}</span><span class="nm">${st.n}${grpTag(t)}</span>
         ${withGain ? `<span class="gain ${g ? '' : 'zero'}">+${g}</span>` : ''}<span class="pts">${t.score}</span></div>`;
     }).join('')}</div>`;
   }
@@ -1232,10 +1301,12 @@ function buildHost(st) {
   if (S.phase === 'draft') return hostDraft(st);
   if (S.phase === 'question') return hostQuestion(st);
   if (S.phase === 'reveal') return hostReveal(st);
+  if (S.phase === 'capt') return hostCapt(st);
   if (S.phase === 'final') return hostFinal(st);
 }
 function hostLobby(st) {
-  const s = S.settings, teams = s.mode === 'teams';
+  const s = S.settings, teams = TEAM_MODES.includes(s.mode), contest = s.mode === 'contest';
+  if (contest && !GROUPS) loadGroups().then(() => { const b = $('#pBox'); if (b && S && S.phase === 'lobby') { b.dataset.h = ''; patchHostLobby(); } });
   st.innerHTML = `<div class="hgrid">
     <div class="card qrcard"><h2>Скануй і заходь 📱</h2>
       <div class="qrbox" id="qrBox">${qrSVG(joinURL())}</div>
@@ -1245,8 +1316,9 @@ function hostLobby(st) {
       <div class="card"><div class="hbar"><div class="hcount grow">👥 У грі: <b id="pCount">0</b></div><span class="hint" id="capHint"></span></div>
         <div style="height:10px"></div><div id="pBox"></div></div>
       <div class="card"><div class="setgrid">
-        <div class="wide"><span class="lbl">Режим</span>${seg('setMode', [['solo', '🙋 Кожен сам за себе'], ['teams', '👥 Команди з капітанами']], s.mode)}</div>
-        ${teams ? `<div class="wide"><span class="lbl">Хто відповідає за команду</span>${seg('setVote', [['all', '🗳️ Голосують усі', 'більшість; нічия — за капітаном'], ['captain', '👑 Лише капітан', 'інші радять']], s.vote)}</div>` : ''}
+        <div class="wide"><span class="lbl">Режим</span>${seg('setMode', [['solo', '🙋 Кожен сам за себе'], ['teams', '👥 Команди з драфтом'], ['contest', '🏆 Змагання груп', 'команди задаю я']], s.mode)}</div>
+        ${teams ? `<div class="wide"><span class="lbl">Хто відповідає за команду</span>${seg('setVote', [['all', '🗳️ Голосують усі', 'більшість; нічия — за капітаном'], ['captain', '👑 Лише капітан', 'інші радять']], s.vote)}</div>
+        <div class="wide"><span class="lbl">Конкурс капітанів</span>${seg('setCapt', [[0, 'без конкурсу'], [5, 'після 5-го питання'], [10, 'після 10-го питання']], s.capAt || 0)}</div>` : ''}
         <div><span class="lbl">Питань</span>${seg('setCount', COUNTS.map((n) => [n, `<b>${n}</b>`]), s.count)}</div>
         <div><span class="lbl">Час на відповідь</span>${seg('setTimer', TIMERS.map((n) => [n, `<b>${n}</b>`, 'с']), s.timer)}</div>
         <div class="wide"><span class="lbl">Наступне питання</span>${seg('setAdv', [['manual', '🎛️ Перемикаю я'], ['auto', '⏩ Автоматично']], s.advance)}</div>
@@ -1257,6 +1329,7 @@ function hostLobby(st) {
   const on = (id, fn) => { $('#' + id, st).onclick = (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
   on('setMode', (v) => dispatch({ k: 'settings', mode: v }));
   if (teams) on('setVote', (v) => dispatch({ k: 'settings', vote: v }));
+  if (teams) on('setCapt', (v) => dispatch({ k: 'settings', capAt: +v }));
   on('setCount', (v) => dispatch({ k: 'settings', count: +v }));
   on('setTimer', (v) => dispatch({ k: 'settings', timer: +v }));
   on('setAdv', (v) => dispatch({ k: 'settings', advance: v }));
@@ -1265,15 +1338,56 @@ function hostLobby(st) {
     if (!cats.length) { toast('Залиш хоча б одну категорію 🙂'); return; }
     dispatch({ k: 'settings', cats });
   });
-  $('#pBox', st).addEventListener('click', (e) => { const b = e.target.closest('[data-pid]'); if (b) playerSheet(b.dataset.pid); });
+  const pBox = $('#pBox', st);
+  pBox.addEventListener('click', (e) => {
+    const x = e.target.closest('[data-ta]');
+    if (x) {
+      const t = +x.dataset.t;
+      if (x.dataset.ta === 'add') dispatch({ k: 'tAdd' });
+      if (x.dataset.ta === 'name') dispatch({ k: 'tName', t });
+      if (x.dataset.ta === 'grp') dispatch({ k: 'tGrp', t, g: x.dataset.g });
+      if (x.dataset.ta === 'del' && (!S.teams[t].m.length || confirm(`Прибрати команду ${TS(S.teams[t].s).n}? Її гравці стануть «без команди».`))) dispatch({ k: 'tDel', t });
+      return;
+    }
+    const b = e.target.closest('[data-pid]'); if (b) playerSheet(b.dataset.pid);
+  });
+  pBox.addEventListener('change', (e) => { const x = e.target.closest('select[data-cap]'); if (x) dispatch({ k: 'tCap', t: +x.dataset.cap, sid: x.value }); });
+}
+// «Змагання»: картки команд, які ведучий налаштовує до гри — назва, група, капітан
+function contestTeamsHTML() {
+  const used = {};
+  S.teams.forEach((t, ti) => (t.gids || []).forEach((g) => { used[g] = ti; }));
+  const cards = S.teams.map((t, ti) => {
+    const st = TS(t.s);
+    const groups = GROUPS ? GROUPS.filter((g) => used[g.id] == null || used[g.id] === ti)
+      .map((g) => `<button type="button" data-ta="grp" data-t="${ti}" data-g="${esc(g.id)}" class="${used[g.id] === ti ? 'on' : ''}">${esc(g.name)}</button>`).join('')
+      : `<span class="hint">${groupsFailed ? 'Списки груп не завантажились — команди можна вести й без груп' : 'Завантажую групи…'}</span>`;
+    const studs = GROUPS ? GROUPS.filter((g) => (t.gids || []).includes(g.id)).flatMap((g) => g.st.map((x) => ({ id: x.id, name: x.name }))) : [];
+    const sid = t.real && t.real.sid;
+    const capSel = studs.length ? `<select class="capsel ${sid ? '' : 'empty'}" data-cap="${ti}" aria-label="Капітан"><option value="">— капітан зі списку групи —</option>${studs.map((x) => `<option value="${esc(x.id)}" ${sid === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : '';
+    const capLine = t.cap ? `<div class="capline">👑 ${nickOf(t.cap)}${P(t.cap).real && P(t.cap).real.n ? ` <span class="muted">· ${esc(P(t.cap).real.n)}</span>` : ''}</div>`
+      : sid ? `<div class="capline muted">👑 ${esc(t.real.n)} ще не в грі — стане капітаном, щойно зайде</div>`
+      : `<div class="capline muted">${studs.length ? 'Обери капітана зі списку або натисни на гравця' : 'Капітан: натисни на гравця команди'}</div>`;
+    const mem = t.cap ? [t.cap, ...t.m.filter((p) => p !== t.cap)] : t.m;
+    return `<div class="team cteam" style="--tc:${st.c}">
+      <div class="team-h"><span class="te">${st.e}</span><span class="tn">${st.n}${grpTag(t)}</span>
+        <button type="button" class="chip mini" data-ta="name" data-t="${ti}" title="Інша назва">🎲</button><button type="button" class="chip mini" data-ta="del" data-t="${ti}" title="Прибрати команду">✖</button></div>
+      <div class="gchips mini">${groups}</div>
+      ${capSel}${capLine}
+      <div class="people">${mem.length ? mem.map((pid) => pchip(pid, { btn: true })).join('') : '<span class="hint">Поки нікого</span>'}</div></div>`;
+  }).join('');
+  const add = S.teams.length < TEAM_STYLES.length ? `<button type="button" class="team cteam addteam" data-ta="add">➕ Додати команду</button>` : '';
+  const loose = S.order.filter((p) => P(p).t < 0);
+  return `<div class="teams cteams">${cards}${add}</div>${loose.length ? `<div style="height:12px"></div><div class="lbl">Ще без команди — оберуть самі або підуть у найменшу</div><div class="people">${loose.map((p) => pchip(p, { btn: true })).join('')}</div>` : ''}`;
 }
 function patchHostLobby() {
   const st = $('#stage');
-  const s = S.settings, teams = s.mode === 'teams';
+  const s = S.settings, contest = s.mode === 'contest', teams = TEAM_MODES.includes(s.mode);
   const players = S.order;
   $('#pCount', st).textContent = S.order.filter(isOnline).length;
   let pb;
-  if (teams && S.teams.length) {
+  if (contest) pb = contestTeamsHTML();
+  else if (teams && S.teams.length) {
     const loose = players.filter((p) => P(p).t < 0);
     pb = teamsHTML({ btn: true }) + (loose.length ? `<div style="height:10px"></div><div class="people">${loose.map((p) => pchip(p, { btn: true })).join('')}</div>` : '');
   } else if (!players.length) {
@@ -1284,14 +1398,19 @@ function patchHostLobby() {
   }
   const box = $('#pBox', st);
   if (box.dataset.h !== pb) { box.dataset.h = pb; box.innerHTML = pb; }
-  $('#capHint', st).textContent = teams && !S.teams.length ? `👑 Натисни на гравця, щоб зробити капітаном (${S.caps.length} з 2–6)` : teams ? 'Натисни на гравця, щоб перевести чи зробити капітаном' : 'Натисни на гравця, щоб видалити';
-  [['setMode', s.mode], ['setVote', s.vote], ['setCount', s.count], ['setTimer', s.timer], ['setAdv', s.advance]].forEach(([id, v]) => {
+  $('#capHint', st).textContent = contest ? 'Натисни на гравця, щоб перевести чи зробити капітаном' : teams && !S.teams.length ? `👑 Натисни на гравця, щоб зробити капітаном (${S.caps.length} з 2–6)` : teams ? 'Натисни на гравця, щоб перевести чи зробити капітаном' : 'Натисни на гравця, щоб видалити';
+  [['setMode', s.mode], ['setVote', s.vote], ['setCapt', s.capAt || 0], ['setCount', s.count], ['setTimer', s.timer], ['setAdv', s.advance]].forEach(([id, v]) => {
     const b = $('#' + id, st); if (b) $$('button', b).forEach((x) => x.classList.toggle('on', x.dataset.v === String(v)));
   });
   $$('#setCats button', st).forEach((x) => x.classList.toggle('on', s.cats.includes(x.dataset.v)));
   const n = S.order.filter(isOnline).length;
   let act;
-  if (!teams) act = `<button class="btn green" id="btnStart" ${n < 1 ? 'disabled' : ''}>▶ Почати гру</button><p class="hint">${n < 1 ? 'Потрібен хоча б один гравець' : `${n} ${plural(n, 'гравець', 'гравці', 'гравців')} — можна починати!`}</p>`;
+  if (contest) {
+    const filled = S.teams.filter((t) => t.m.length).length, loose = S.order.filter((p) => P(p).t < 0).length;
+    const nocap = S.teams.filter((t) => t.m.length && !t.cap).length;
+    act = `<button class="btn green" id="btnStart" ${S.order.length < 2 ? 'disabled' : ''}>▶ Почати змагання</button><p class="hint">${S.order.length < 2 ? 'Потрібно щонайменше двоє гравців'
+      : `Команд з гравцями: ${filled}${loose ? ` · без команди: ${loose} (підуть у найменші)` : ''}${nocap ? ` · без капітана: ${nocap} (призначу першого, хто в грі)` : ''}`}</p>`;
+  } else if (!teams) act = `<button class="btn green" id="btnStart" ${n < 1 ? 'disabled' : ''}>▶ Почати гру</button><p class="hint">${n < 1 ? 'Потрібен хоча б один гравець' : `${n} ${plural(n, 'гравець', 'гравці', 'гравців')} — можна починати!`}</p>`;
   else if (!S.teams.length) act = `<button class="btn gold" id="btnDraft" ${S.caps.length < 2 ? 'disabled' : ''}>🎲 Почати драфт</button><button class="btn ghost small" id="btnAuto" ${S.order.length < 2 ? 'disabled' : ''}>⚡ Випадкові команди</button>
     <p class="hint">${S.caps.length < 2 ? 'Признач щонайменше двох капітанів — або розкидай усіх у випадкові команди' : `Капітани по черзі (у випадковому порядку) вибиратимуть собі гравців`}</p>`;
   else act = `<button class="btn green" id="btnStart">▶ Почати гру</button><button class="btn ghost small" id="btnRedraft">🔁 Перерозподілити</button>`;
@@ -1310,11 +1429,12 @@ function patchHostLobby() {
 }
 function playerSheet(pid) {
   if (!S.players[pid]) return;
-  const p = P(pid), teams = S.settings.mode === 'teams';
+  const p = P(pid), teams = teamMode();
   const t = p.t, inTeams = teams && S.teams.length > 0;
   let acts = '';
   if (teams && !inTeams && S.phase === 'lobby') acts += `<button class="btn gold" data-a="cap">${S.caps.includes(pid) ? '✖ Зняти з капітанів' : '👑 Зробити капітаном'}</button>`;
   if (inTeams && t >= 0 && S.teams[t].cap !== pid) acts += `<button class="btn gold" data-a="makecap">👑 Зробити капітаном ${TS(S.teams[t].s).e}</button>`;
+  if (inTeams && t >= 0 && S.teams[t].cap === pid && contestMode() && S.phase === 'lobby') acts += `<button class="btn ghost small" data-a="uncap">✖ Зняти з капітанів</button>`;
   if (inTeams) acts += `<div class="lbl" style="margin-top:4px">Перевести в команду</div><div class="row">${S.teams.map((x, ti) => ti === t ? '' : `<button class="btn ghost small" data-a="move" data-t="${ti}">${TS(x.s).e} ${TS(x.s).n}</button>`).join('')}</div>`;
   openSheet(`<div class="who">${ava(p.avatar, 'md')}<div><b>${nickOf(pid)}</b>${p.real ? `<div class="real-line">🎓 ${esc(realText(p.real))}</div>` : ''}<div class="muted">${isOnline(pid) ? '🟢 у грі' : '💤 не на зв’язку'}${inTeams && t >= 0 ? ` · ${TS(S.teams[t].s).e} ${TS(S.teams[t].s).n}` : ''}</div></div></div>
     ${acts}<button class="btn ghost small" data-a="kick">🚫 Видалити з гри</button><button class="btn ghost small" data-a="close">Закрити</button>`, (b) => {
@@ -1326,6 +1446,7 @@ function playerSheet(pid) {
       closeSheet();
       if (a === 'cap') dispatch({ k: 'cap', pid });
       if (a === 'makecap') dispatch({ k: 'makecap', pid });
+      if (a === 'uncap') dispatch({ k: 'uncap', pid });
       if (a === 'move') dispatch({ k: 'move', pid, t: +x.dataset.t });
       if (a === 'kick') dispatch({ k: 'kick', pid });
     };
@@ -1419,7 +1540,7 @@ function hostReveal(st) {
         const how = r.i == null ? 'не відповіли' : `${LETTERS[r.i]} ${r.ok ? '✓' : '✗'} · ${r.by === 'cap' ? 'вирішив капітан' : r.by === 'first' ? 'нічия → хто раніше' : 'більшістю'}`;
         return `<div class="award"><span>${st2.e} ${st2.n}</span><b>${how}</b></div>`;
       }).join('')}</div>` : ''}
-      <div class="hact"><button class="btn ${last ? 'gold' : 'green'} autobar" id="btnNext"><span class="nb" id="nextbar"></span>${last ? 'До результатів 🏆' : 'Наступне питання ➜'}</button>
+      <div class="hact"><button class="btn ${last ? 'gold' : 'green'} autobar" id="btnNext"><span class="nb" id="nextbar"></span>${wantCapt(S) ? '👑 Конкурс капітанів ➜' : last ? 'До результатів 🏆' : 'Наступне питання ➜'}</button>
         ${S.settings.advance === 'auto' ? `<button class="btn ghost small" style="flex:0 1 auto" id="btnHold">${S.hold ? '▶ Продовжити' : '⏸ Пауза'}</button>` : ''}</div>
     </div></div>`;
   $('#btnNext', st).onclick = () => dispatch({ k: 'next' });
@@ -1440,13 +1561,13 @@ function finalHTML(host) {
   if (teamsOn()) {
     const order = S.teams.map((t, ti) => ti).sort((a, b) => S.teams[b].score - S.teams[a].score);
     const pd = (ti, place) => ti == null ? '<div class="pod"></div>' : `<div class="pod p${place}">${place === 1 ? '<div class="crown-big">👑</div>' : ''}<div class="te">${TS(S.teams[ti].s).e}</div>
-      <b class="nm">${TS(S.teams[ti].s).n}</b><span class="sc">${S.teams[ti].score}</span><div class="col">${place}</div></div>`;
+      <b class="nm">${TS(S.teams[ti].s).n}</b>${tGrp(S.teams[ti]) ? `<small class="muted">${esc(tGrp(S.teams[ti]))}</small>` : ''}<span class="sc">${S.teams[ti].score}</span><div class="col">${place}</div></div>`;
     pod = `<div class="podium">${pd(order[1], 2)}${pd(order[0], 1)}${pd(order[2], 3)}</div>`;
     const tie = order.length > 1 && S.teams[order[0]].score === S.teams[order[1]].score;
-    title = tie ? 'Нічия на вершині! 🤝' : `Перемогли ${TS(S.teams[order[0]].s).e} ${TS(S.teams[order[0]].s).n}!`;
+    title = tie ? 'Нічия на вершині! 🤝' : `Перемогли ${TS(S.teams[order[0]].s).e} ${TS(S.teams[order[0]].s).n}${tGrp(S.teams[order[0]]) ? ' (' + esc(tGrp(S.teams[order[0]])) + ')' : ''}!`;
     list = `<div class="card"><div class="lbl">Склад команд і найкращі гравці</div>${order.map((ti) => {
       const t = S.teams[ti], mvp = t.m.slice().sort((a, b) => (P(b).right || 0) - (P(a).right || 0))[0];
-      return `<div class="award"><span>${TS(t.s).e} ${TS(t.s).n} · ${t.right} з ${S.plan.length}</span><b>⭐ ${mvp ? nickOf(mvp) + ' · ' + (P(mvp).right || 0) : '—'}</b></div>`;
+      return `<div class="award"><span>${TS(t.s).e} ${TS(t.s).n}${grpTag(t)} · ${t.right} з ${S.plan.length}</span><b>⭐ ${mvp ? nickOf(mvp) + ' · ' + (P(mvp).right || 0) : '—'}</b></div>`;
     }).join('')}</div>`;
   } else {
     const ranked = S.order.slice().sort((a, b) => P(b).score - P(a).score);
@@ -1465,6 +1586,7 @@ function finalHTML(host) {
     ${fast ? `<div class="award">⚡ <span>Найшвидша правильна відповідь</span><b>${nickOf(fast)} · ${(P(fast).fast / 1000).toFixed(1)} с</b></div>` : ''}
     ${acc && P(acc).right ? `<div class="award">🎯 <span>Найбільше правильних</span><b>${nickOf(acc)} · ${P(acc).right} з ${S.plan.length}</b></div>` : ''}
     ${streak && (P(streak).best || 0) >= 3 ? `<div class="award">🔥 <span>Найдовша серія</span><b>${nickOf(streak)} · ${P(streak).best}</b></div>` : ''}
+    ${teamsOn() && S.cxSum ? (() => { const b = S.cxSum.indexOf(Math.max(...S.cxSum)); return S.teams[b] && S.cxSum[b] > 0 ? `<div class="award">👑 <span>Конкурс капітанів</span><b>${TS(S.teams[b].s).e} ${TS(S.teams[b].s).n} · +${S.cxSum[b]}</b></div>` : ''; })() : ''}
     ${!host && S.players[PID] ? `<div class="award">🙋 <span>Твій результат</span><b>${P(PID).right || 0} з ${S.plan.length} правильно</b></div>` : ''}</div>`;
   const actions = host ? `<div class="hact"><button class="btn green" id="btnAgain">🔄 Ще одна гра</button><button class="btn ghost small" id="btnWho">📋 Хто є хто · для журналу</button><button class="btn ghost small" id="btnLobby">⚙️ До налаштувань</button></div>`
     : `<div class="status"><span class="dots"><i></i><i></i><i></i></span> Ведучий може запустити ще одну гру</div>`;
@@ -1484,6 +1606,7 @@ function patchHost() {
   if (S.phase === 'lobby') patchHostLobby();
   else if (S.phase === 'draft') patchHostDraft();
   else if (S.phase === 'question') patchHostQuestion();
+  else if (S.phase === 'capt') patchHostCapt();
 }
 
 /* =========================================================
@@ -1494,6 +1617,7 @@ function buildGuest(st) {
   if (S.phase === 'draft') return guestDraft(st);
   if (S.phase === 'question') return guestQuestion(st);
   if (S.phase === 'reveal') return guestReveal(st);
+  if (S.phase === 'capt') return guestCapt(st);
   if (S.phase === 'final') { st.innerHTML = finalHTML(false); celebrate(); }
 }
 function myTeamCard() {
@@ -1511,14 +1635,35 @@ function guestLobby(st) {
       ${realOf(ME_PROFILE) ? `<div class="real-ok">🎓 ${esc(realText(realOf(ME_PROFILE)))}</div>` : ''}
       <button class="chip" id="edMe" type="button">✏️ Змінити героя</button>
     </div>
+    ${contestMode() ? '<div id="gTeamPick"></div>' : ''}
     ${ME_PROFILE && !(realOf(ME_PROFILE) || {}).n ? `<div class="card nudge"><div class="ico">🎓</div><div><b>Обери групу й себе</b><div class="hint">Так учитель знатиме, кому зарахувати бали. Бачить лише вчитель.</div></div><button class="chip" id="edReal2" type="button">Обрати</button></div>` : ''}
-    ${myTeamCard()}
+    ${contestMode() ? '' : myTeamCard()}
     <div class="card"><div class="lbl">У грі <span id="gCount"></span></div><div class="people" id="gPeople"></div></div>`;
   $('#edMe', st).onclick = openProfileSheet;
+  const tp = $('#gTeamPick', st);
+  if (tp) tp.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-t]'); if (!b || b.disabled) return;
+    const t = +b.dataset.t; if (t === myTeam()) return;
+    vibrate(15);
+    act({ k: 'team', t }, () => S.phase !== 'lobby' || myTeam() === t);
+  });
   const r2 = $('#edReal2', st); if (r2) r2.onclick = openProfileSheet;
+}
+// «Змагання»: студент бачить команди з групами й обирає свою (за групою вже обрано автоматично)
+function teamPickHTML() {
+  const t = myTeam(), cap = isCaptain(PID), myG = ME_PROFILE && ME_PROFILE.g && ME_PROFILE.g.id;
+  const byGroup = t >= 0 && myG && (S.teams[t].gids || []).includes(myG);
+  const hint = cap ? '👑 Ти капітан — команда закріплена за тобою'
+    : t < 0 ? 'Натисни на свою команду 👆' : byGroup ? 'Команду обрано за твоєю групою. Помилка? Натисни іншу.' : 'Можна перейти в іншу, поки гра не почалась.';
+  return `<div class="card"><div class="lbl">${t >= 0 ? 'Команди' : 'Обери свою команду'}</div>
+    <div class="tpick">${S.teams.map((x, ti) => { const stl = TS(x.s); return `<button type="button" class="tp ${ti === t ? 'on' : ''}" data-t="${ti}" style="--tc:${stl.c}" ${cap && ti !== t ? 'disabled' : ''}>
+      <span class="te">${stl.e}</span><span class="tn"><b>${stl.n}</b><small>${esc(tGrp(x) || 'будь-яка група')}</small></span><span class="tc">${x.m.length}${x.cap ? ' 👑' : ''}</span></button>`; }).join('')}</div>
+    <p class="hint center" style="margin:10px 0 0">${hint}</p></div>${t >= 0 ? myTeamCard() : ''}`;
 }
 function patchGuestLobby() {
   const st = $('#stage');
+  const tp = $('#gTeamPick', st);
+  if (tp) { const h = teamPickHTML(); if (tp.dataset.h !== h) { tp.dataset.h = h; tp.innerHTML = h; } }
   const c = $('#gCount', st); if (!c) return;
   c.textContent = '· ' + S.order.length;
   const list = S.order.slice(-40);
@@ -1692,7 +1837,7 @@ function guestReveal(st) {
       <div class="ans-right" style="${OPT[q.correct][0]}"><span class="let" style="background:${OPT[q.correct][1]}">${LETTERS[q.correct]}</span><span class="tx">${esc(q.options[q.correct])}</span><span>✓</span></div></div>
     ${ex ? `<div class="card factbox"><span class="fi">💡</span><span class="fact-text">${esc(ex)}</span></div>` : ''}
     ${myPlaceHTML()}
-    <div class="status"><span class="dots"><i></i><i></i><i></i></span> ${S.qi + 1 >= S.plan.length ? 'Зараз будуть результати!' : 'Наступне питання — за командою ведучого'}</div>`;
+    <div class="status"><span class="dots"><i></i><i></i><i></i></span> ${wantCapt(S) ? 'Далі — конкурс капітанів 👑' : S.qi + 1 >= S.plan.length ? 'Зараз будуть результати!' : 'Наступне питання — за командою ведучого'}</div>`;
   const fxKey = 'fx:' + CODE;
   if (store.get(fxKey, '') !== S.game + ':' + S.qi) {
     store.set(fxKey, S.game + ':' + S.qi);
@@ -1705,6 +1850,179 @@ function patchGuest() {
   if (S.phase === 'lobby') patchGuestLobby();
   else if (S.phase === 'draft') patchGuestDraft();
   else if (S.phase === 'question') patchGuestQuestion();
+  else if (S.phase === 'capt') patchGuestCapt();
+}
+
+/* =========================================================
+   КОНКУРС КАПІТАНІВ · «Оцінка на око»
+   Питання без варіантів, відповідь — число. Капітан ставить його повзунком, команда підказує вголос.
+   ========================================================= */
+const EST = window.EST || [];
+const cxE = () => (S && S.cx ? EST[S.cx.ids[S.cx.r]] : null);
+const estDec = (e) => (e.log || !e.step || e.step >= 1 ? 0 : Math.min(3, Math.round(-Math.log10(e.step))));
+const fmtNum = (v, e) => Number(v).toLocaleString('uk-UA', { maximumFractionDigits: e ? Math.max(estDec(e), e.log && Math.abs(v) < 10 ? 1 : 0) : 2 });
+const fmtU = (v, e) => fmtNum(v, e) + (e.u ? ' ' + e.u : '');
+const estClamp = (e, v) => Math.max(e.min, Math.min(e.max, v));
+function estRound(e, v) {
+  if (e.log) return estClamp(e, +(+v).toPrecision(2));
+  return estClamp(e, +(Math.round(v / e.step) * e.step).toFixed(estDec(e)));
+}
+const estPos = (e, v) => Math.max(0, Math.min(1, e.log ? Math.log(v / e.min) / Math.log(e.max / e.min) : (v - e.min) / (e.max - e.min)));
+const estAt = (e, x) => estRound(e, e.log ? e.min * Math.pow(e.max / e.min, x) : e.min + x * (e.max - e.min));
+function estStep(e, v, dir) {   // кнопки − / +: для «логарифмічних» питань крок — одиниця другої значущої цифри
+  if (!e.log) return estRound(e, v + dir * e.step);
+  let p = Math.pow(10, Math.floor(Math.log10(v)) - 1);
+  if (dir < 0 && Math.abs(Math.log10(v) - Math.round(Math.log10(v))) < 1e-9) p /= 10;   // 1000 − → 990, а не 900
+  return estRound(e, v + dir * p);
+}
+function estTicks(e) {
+  if (!e.log) return [0, 0.25, 0.5, 0.75, 1].map((x) => estAt(e, x));
+  const out = [];
+  for (let k = Math.ceil(Math.log10(e.min) - 1e-9); k <= Math.floor(Math.log10(e.max) + 1e-9); k++) out.push(Math.pow(10, k));
+  return out.length > 7 ? out.filter((x, i) => i % 2 === 0) : out;
+}
+const canCapt = () => { const t = myTeam(), team = teamsOn() && t >= 0 ? S.teams[t] : null; return !!team && (team.cap === PID || !isOnline(team.cap)); };
+const MEDALS = ['🥇', '🥈', '🥉'];
+const ptsRules = () => `Найближча відповідь — <b>+${CAPT_PTS[0]}</b>, друга — <b>+${CAPT_PTS[1]}</b>, третя — <b>+${CAPT_PTS[2]}</b>. Влучив з точністю 5 % — ще <b>+${CAPT_BULL}</b> 🎯`;
+
+// шкала з відповідями команд і правильною відповіддю (проектор і телефон)
+function scaleHTML(e, res, compact) {
+  const rows = [];   // розводимо близькі мітки по рядах, щоб не налазили одна на одну
+  const marks = res.slice().sort((a, b) => estPos(e, a.v) - estPos(e, b.v)).map((r) => {
+    const x = estPos(e, r.v);
+    let row = 0; while (rows[row] != null && x - rows[row] < (compact ? 0.2 : 0.11)) row++;
+    rows[row] = x;
+    return { r, x, row: Math.min(row, 3) };
+  });
+  const order = res.slice().sort((a, b) => b.d - a.d);   // з'являються від найдальшої до найближчої — інтрига
+  const ax = estPos(e, e.a);
+  const ticks = estTicks(e).filter((v, i, a) => !compact || a.length <= 4 || i % 2 === 0).map((v) => `<span class="tick" style="left:${estPos(e, v) * 100}%">${fmtNum(v, e)}</span>`).join('');
+  return `<div class="scale ${compact ? 'compact' : ''}" style="--rows:${Math.max(1, rows.length)}"><div class="axis"></div>${ticks}
+    ${marks.map(({ r, x, row }) => { const st = TS(S.teams[r.ti].s); return `<div class="mk" style="left:${x * 100}%;--row:${row};--tc:${st.c};animation-delay:${0.3 + order.indexOf(r) * 0.45}s"><span class="mv">${fmtNum(r.v, e)}</span><span class="me">${st.e}</span></div>`; }).join('')}
+    <div class="ansl" style="left:${ax * 100}%;animation-delay:${0.6 + res.length * 0.45}s"><span class="av">✓ ${fmtU(e.a, e)}</span></div></div>`;
+}
+function cxResultRows(res) {
+  const answered = new Set(res.map((r) => r.ti));
+  return res.map((r) => { const st = TS(S.teams[r.ti].s);
+    return `<div class="award"><span>${r.place < 3 ? MEDALS[r.place] : '▫️'} ${st.e} ${st.n}${grpTag(S.teams[r.ti])}</span><b>${fmtU(r.v, cxE())}${r.bull ? ' 🎯' : ''} · <span class="gainv">+${r.pts}</span></b></div>`; }).join('')
+    + S.teams.map((t, ti) => answered.has(ti) ? '' : `<div class="award"><span>⏰ ${TS(t.s).e} ${TS(t.s).n}</span><b class="muted">не відповіли</b></div>`).join('');
+}
+function cxTotalsHTML() {
+  const order = S.teams.map((t, ti) => ti).sort((a, b) => S.cx.tot[b] - S.cx.tot[a]);
+  return `<div class="lb">${order.map((ti, k) => { const st = TS(S.teams[ti].s); return `<div class="lrow"><span class="pos">${k + 1}</span><span class="te">${st.e}</span><span class="nm">${st.n}${grpTag(S.teams[ti])}</span><span class="pts">+${S.cx.tot[ti]}</span></div>`; }).join('')}</div>`;
+}
+function hostCapt(st) {
+  const cx = S.cx, e = cxE(), n = cx.ids.length;
+  const head = `<div class="hq-top"><span class="cat">👑 Конкурс капітанів · ${cx.r + 1} з ${n}</span><span class="tag">відповідь — число${e.u ? ', ' + esc(e.u) : ''}</span></div>`;
+  const sk = 'snd:' + CODE + S.game + ':cx' + cx.r + cx.st;
+  const snd = (k) => { if (store.get('lastSnd', '') !== sk) { store.set('lastSnd', sk); Sound.sfx(k); } };
+  if (cx.st === 'intro') {
+    st.innerHTML = `<div class="hintro cx-intro"><div class="i-num">Перерва між питаннями</div><div class="i-cat">👑</div><div class="i-name">Конкурс капітанів</div>
+      <div class="card cx-rules"><b>Оцінка на око.</b> ${n} ${plural(n, 'питання', 'питання', 'питань')}, відповідь — число. Капітан ставить його повзунком на телефоні, команда підказує вголос. ${ptsRules()}</div>
+      <div class="cx-caps">${S.teams.map((t) => { const s2 = TS(t.s); return `<div class="ccap" style="--tc:${s2.c}">${t.cap ? ava(P(t.cap).avatar, 'md') : '<div class="ava md"></div>'}<div><b>👑 ${t.cap ? nickOf(t.cap) : '—'}</b><small>${s2.e} ${s2.n}${grpTag(t)}</small></div></div>`; }).join('')}</div>
+      <div class="hact" style="width:min(560px,100%)"><button class="btn gold" id="cxGo">▶ Перше питання</button><button class="btn ghost small" id="cxSkip">Пропустити конкурс</button></div></div>`;
+    $('#cxGo', st).onclick = () => dispatch({ k: 'cxGo' });
+    $('#cxSkip', st).onclick = () => { if (confirm('Пропустити конкурс капітанів?')) dispatch({ k: 'cxEnd' }); };
+    snd('super');
+  } else if (cx.st === 'ask') {
+    st.innerHTML = `<div class="hq">${head}
+      <div class="hq-main"><div class="hq-text">${esc(e.t)}</div>
+        <div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44" fill="none" stroke-width="9"/><circle class="fg" id="ringFg" cx="50" cy="50" r="44" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="num" id="ringNum">${CAPT_MS / 1000}</div></div></div>
+      <div class="card hfoot"><span class="anscount">👑 Капітани думають</span><div class="tstat grow" id="cxStat"></div><button class="btn ghost small" style="width:auto" id="cxClose">⏭ Завершити</button></div></div>`;
+    $('#cxClose', st).onclick = () => dispatch({ k: 'cxClose' });
+    snd('start');
+  } else {
+    const last = cx.r + 1 >= n;
+    const best = cx.res[0];
+    st.innerHTML = `<div class="hrev"><div class="hq">${head}<div class="hq-text">${esc(e.t)}</div>
+        <div class="card">${scaleHTML(e, cx.res)}</div>
+        ${e.f ? `<div class="card factbox"><span class="fi">💡</span><span class="fact-text">${esc(e.f)}</span></div>` : ''}</div>
+      <div class="screen" style="gap:12px">
+        <div class="card"><div class="lbl">Хто найближче</div>${cxResultRows(cx.res) || '<p class="hint">Ніхто не відповів</p>'}</div>
+        <div class="card"><div class="lbl">${last ? '👑 Підсумок конкурсу капітанів' : 'Разом за конкурс'}</div>${cxTotalsHTML()}</div>
+        <div class="hact"><button class="btn ${last ? 'green' : 'gold'}" id="cxNext">${last ? 'Продовжуємо вікторину ➜' : 'Наступне питання конкурсу ➜'}</button></div></div></div>`;
+    $('#cxNext', st).onclick = () => dispatch({ k: last ? 'cxEnd' : 'cxGo' });
+    snd('reveal');
+    if (best && store.get('fx:' + CODE, '') !== S.game + ':cx' + cx.r) { store.set('fx:' + CODE, S.game + ':cx' + cx.r); setTimeout(() => confetti(true, best.bull ? 30 : 16), 900 + cx.res.length * 450); }
+  }
+}
+function patchHostCapt() {
+  const box = $('#cxStat'); if (!box || !S.cx || S.cx.st !== 'ask') return;
+  const h = S.teams.map((t, ti) => { const s2 = TS(t.s), ok = !!S.cx.g[ti]; return `<span class="${ok ? 'done' : ''}" style="--tc:${s2.c}">${s2.e} ${ok ? '✓' : '…'}</span>`; }).join('');
+  if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
+}
+let CXV = null;   // { key, v, n, iv } — що капітан поставив на повзунку
+function guestCapt(st) {
+  const cx = S.cx, e = cxE(), n = cx.ids.length, t = myTeam(), team = S.teams[t];
+  const capNick = team && team.cap ? nickOf(team.cap) : 'капітан';
+  const head = `<div class="qhead"><span class="tag hot">👑 Конкурс капітанів · ${cx.r + 1}/${n}</span></div>`;
+  if (cx.st === 'intro') {
+    st.innerHTML = `<div class="card wait"><div style="font-size:64px;line-height:1" class="bob">👑</div><h2>Конкурс капітанів!</h2>
+      ${canCapt() ? '<span class="tag hot">Ти капітан — відповідаєш за команду</span><p class="muted" style="margin:0">Відповідь — число, ставиш його повзунком. Команда може підказувати вголос!</p>'
+        : `<p class="muted" style="margin:0">Відповідає 👑 <b>${capNick}</b>. Твоє завдання — підказувати голосом!</p>`}
+      <p class="hint" style="margin:0">${ptsRules()}</p></div>${myTeamCard()}`;
+    if (canCapt() && store.get('cxv:' + CODE, '') !== S.game + 'i') { store.set('cxv:' + CODE, S.game + 'i'); Sound.sfx('turn'); vibrate([40, 60, 40]); }
+    return;
+  }
+  if (cx.st === 'ask') {
+    const key = S.game + ':' + cx.r;
+    if (!CXV || CXV.key !== key) { if (CXV) clearInterval(CXV.iv); const mine = cx.g[t]; CXV = { key, v: mine ? mine.v : estAt(e, 0.5), n: mine ? mine.n : 0, sent: mine ? mine.v : null, iv: 0 }; }
+    const timer = `<div class="timerrow"><div class="timer" id="timer"><i></i></div><div class="tsec" id="tsec">${CAPT_MS / 1000}</div></div>`;
+    if (!canCapt()) {
+      st.innerHTML = `${head}${timer}<div class="card"><div class="qtext">${esc(e.t)}</div></div>
+        <div class="card center"><p style="margin:0 0 6px;font-weight:800">Вирішує 👑 ${capNick}. Підказуй голосом! 📣</p><div class="estv" id="cxMate">…</div></div>`;
+      return;
+    }
+    st.innerHTML = `${head}${timer}<div class="card"><div class="qtext">${esc(e.t)}</div></div>
+      <div class="card est"><div class="estv"><b id="estV">${fmtNum(CXV.v, e)}</b>${e.u ? ` <span>${esc(e.u)}</span>` : ''}</div>
+        <div class="estrow"><button type="button" class="chip estb" id="estM">−</button><input type="range" id="estR" min="0" max="1000" step="1" value="${Math.round(estPos(e, CXV.v) * 1000)}"><button type="button" class="chip estb" id="estP">+</button></div>
+        <div class="estsc"><span>${fmtNum(e.min, e)}</span><span>${e.log ? 'крок шкали ×10' : ''}</span><span>${fmtNum(e.max, e)}</span></div></div>
+      <button class="btn gold" id="estGo">✓ Відповісти</button><div class="pick-msg" id="estMsg"></div>`;
+    const set = (v) => { CXV.v = v; $('#estV', st).textContent = fmtNum(v, e); $('#estR', st).value = Math.round(estPos(e, v) * 1000); showEst(); };
+    $('#estR', st).oninput = (ev) => { CXV.v = estAt(e, +ev.target.value / 1000); $('#estV', st).textContent = fmtNum(CXV.v, e); showEst(); };
+    $('#estM', st).onclick = () => set(estStep(e, CXV.v, -1));
+    $('#estP', st).onclick = () => set(estStep(e, CXV.v, 1));
+    $('#estGo', st).onclick = () => {
+      if (S.phase !== 'capt' || S.cx.st !== 'ask' || hostNow() > S.cx.endAt + 300) return;
+      const nn = CXV.n + 1, v = CXV.v, gi = S.game, r = S.cx.r;
+      CXV.n = nn; CXV.sent = v;
+      if (CXV.iv) clearInterval(CXV.iv);
+      vibrate(20); showEst();
+      CXV.iv = act({ k: 'cxGuess', v, n: nn }, () => S.game !== gi || S.phase !== 'capt' || S.cx.r !== r || S.cx.st !== 'ask' || ((S.cx.g[myTeam()] || {}).n || 0) >= nn);
+    };
+    showEst();
+    return;
+  }
+  const r = (cx.res || []).find((x) => x.ti === t);
+  st.innerHTML = `<div class="rstrip ${r && r.pts ? '' : 'bad'} pop"><span class="big">${!r ? '⏰ Капітан не відповів' : r.place < 3 ? `${MEDALS[r.place]} ${r.place + 1}-е місце${r.bull ? ' · в яблучко!' : ''}` : 'Цього разу далеко'}
+      ${r ? `<small>Ваша відповідь: ${fmtU(r.v, e)}</small>` : ''}</span><span class="delta">${r ? '+' + r.pts : '0'}</span></div>
+    <div class="card"><div class="qtext" style="font-size:15px">${esc(e.t)}</div>${scaleHTML(e, cx.res, true)}</div>
+    ${e.f ? `<div class="card factbox"><span class="fi">💡</span><span class="fact-text">${esc(e.f)}</span></div>` : ''}
+    ${myPlaceHTML()}
+    <div class="status"><span class="dots"><i></i><i></i><i></i></span> ${cx.r + 1 >= n ? 'Після конкурсу — назад до вікторини' : 'Наступне питання конкурсу — за командою ведучого'}</div>`;
+  const fxKey = 'fx:' + CODE;
+  if (store.get(fxKey, '') !== S.game + ':cx' + cx.r) {
+    store.set(fxKey, S.game + ':cx' + cx.r);
+    if (r && r.pts) setTimeout(() => confetti(true), 150);
+    Sound.sfx(r && r.pts ? 'good' : 'bad'); vibrate(r && r.pts ? [30, 40, 30] : 120);
+  }
+}
+function showEst() {
+  const m = $('#estMsg'); if (!m || !CXV) return;
+  const e = cxE(), mine = S.cx.g[myTeam()];
+  const sent = mine ? mine.v : CXV.sent;
+  const h = sent == null ? '<small>Тягни повзунок, підправ кнопками − / + і натисни «Відповісти»</small>'
+    : `<b>✅ Відповідь: ${fmtU(sent, e)}</b><small>${CXV.v !== sent ? 'Повзунок змінився — натисни «Відповісти» ще раз' : 'Передумав? Зміни й відповідай знову, поки йде час'}</small>`;
+  if (m.dataset.h !== h) { m.dataset.h = h; m.innerHTML = h; }
+  const b = $('#estGo'); if (b) b.textContent = sent == null ? '✓ Відповісти' : CXV.v !== sent ? '✓ Змінити відповідь' : '✓ Відповідь прийнято';
+}
+function patchGuestCapt() {
+  if (!S.cx || S.cx.st !== 'ask') return;
+  showEst();
+  const mb = $('#cxMate'); if (!mb) return;
+  const g = S.cx.g[myTeam()], e = cxE();
+  const h = g ? `Капітан поставив: <b>${fmtU(g.v, e)}</b>` : '<span class="muted">Капітан ще думає…</span>';
+  if (mb.dataset.h !== h) { mb.dataset.h = h; mb.innerHTML = h; }
 }
 
 /* --- годинник: таймери оновлюються щокадру --- */
@@ -1739,6 +2057,16 @@ function tick() {
         if (low && secs > 0 && !inIntro && !q.answers[PID] && secs !== lastTick) { lastTick = secs; vibrate(10); }
       }
     }
+  } else if (S.phase === 'capt' && S.cx && S.cx.st === 'ask') {
+    const left = Math.max(0, Math.min(S.cx.dur, S.cx.endAt - now)), secs = Math.ceil(left / 1000), low = secs <= 5;
+    if (IS_HOST) {
+      const fg = $('#ringFg'); if (fg) fg.style.strokeDashoffset = 276.5 * (1 - left / S.cx.dur);
+      const num = $('#ringNum');
+      if (num && num.textContent !== String(secs)) { num.textContent = secs; $('#ring').classList.toggle('low', low); if (low && secs > 0 && secs !== lastTick) { lastTick = secs; Sound.sfx('tick'); } }
+    } else {
+      const bar = $('#timer i'); if (bar) bar.style.transform = `scaleX(${left / S.cx.dur})`;
+      const ts = $('#tsec'); if (ts && ts.textContent !== String(secs)) { ts.textContent = secs; ts.classList.toggle('low', low); $('#timer').classList.toggle('low', low); }
+    }
   } else if (S.phase === 'reveal' && IS_HOST) {
     const nb = $('#nextbar');
     if (nb) nb.style.transform = `scaleX(${S.autoAt ? Math.max(0, Math.min(1, (S.autoAt - now) / REVEAL_MS)) : 0})`;
@@ -1752,7 +2080,7 @@ requestAnimationFrame(tick);
 /* ---------- меню ---------- */
 function openMenu() {
   if (IS_HOST) {
-    const inGame = S.phase === 'question' || S.phase === 'reveal';
+    const inGame = S.phase === 'question' || S.phase === 'reveal' || S.phase === 'capt';
     openSheet(`<h3>Меню ведучого</h3>
       <button class="btn ice" id="mQR">📱 Показати QR-код</button>
       ${S.order.length ? '<button class="btn ghost" id="mWho">📋 Хто є хто · для журналу</button>' : ''}
@@ -1788,7 +2116,7 @@ function openMenu() {
 // Для вчителя: нік → група й прізвище, з результатом. Можна скопіювати в таблицю.
 function openWhoSheet() {
   const solo = !teamsOn();
-  const asked = S.phase === 'final' ? S.plan.length : S.phase === 'reveal' ? S.qi + 1 : S.phase === 'question' ? S.qi : 0;   // скільки питань уже закрито
+  const asked = S.phase === 'final' ? S.plan.length : S.phase === 'reveal' || S.phase === 'capt' ? S.qi + 1 : S.phase === 'question' ? S.qi : 0;   // скільки питань уже закрито
   const played = asked > 0;
   const rows = S.order.map((pid) => ({ pid, p: P(pid), r: P(pid).real })).sort((a, b) =>
     (a.r ? 0 : 1) - (b.r ? 0 : 1) || (a.r && b.r ? a.r.g.localeCompare(b.r.g, 'uk', { numeric: true }) || (a.r.n || '').localeCompare(b.r.n || '', 'uk') : 0) || a.p.nick.localeCompare(b.p.nick, 'uk'));
@@ -1796,7 +2124,7 @@ function openWhoSheet() {
   rows.forEach((x) => { if (x.r && x.r.sid) sids[x.r.sid] = (sids[x.r.sid] || 0) + 1; });
   const res = (p) => (played ? `${p.right || 0} з ${asked}${solo ? ' · ' + p.score : ''}` : '');
   const known = rows.filter((x) => x.r && x.r.n).length;
-  const html = rows.map((x) => `<div class="who-row">${ava(x.p.avatar, 'xs')}<div class="wt"><b>${esc(x.p.nick)}</b>
+  const html = rows.map((x) => `<div class="who-row">${ava(x.p.avatar, 'xs')}<div class="wt"><b>${teamsOn() && x.p.t >= 0 && S.teams[x.p.t] ? TS(S.teams[x.p.t].s).e + ' ' : ''}${esc(x.p.nick)}</b>
       <span class="${x.r ? '' : 'muted'}">${x.r ? esc(realText(x.r)) : 'без групи'}${x.r && x.r.sid && sids[x.r.sid] > 1 ? ' <span class="warn">⚠️ двоє обрали одне прізвище</span>' : ''}</span></div>
       <span class="wr">${res(x.p)}</span></div>`).join('');
   openSheet(`<h3>Хто є хто</h3><p class="hint">Обрали себе зі списку: <b>${known}</b> з ${rows.length}. Студентам ця таблиця не видна.</p>
@@ -1804,8 +2132,9 @@ function openWhoSheet() {
     <button class="btn ice" id="wCopy">📋 Скопіювати для таблиці</button><button class="btn ghost small" id="wClose">Закрити</button>`, (b) => {
     $('#wClose', b).onclick = closeSheet;
     $('#wCopy', b).onclick = async () => {
-      const head = ['Група', 'Прізвище та ім’я', 'Нік'].concat(played ? ['Правильних', 'З питань'].concat(solo ? ['Очки'] : []) : []);
-      const lines = [head].concat(rows.map((x) => [x.r ? x.r.g : '', x.r ? x.r.n : '', x.p.nick].concat(played ? [x.p.right || 0, asked].concat(solo ? [x.p.score] : []) : [])));
+      const tcol = (p) => (teamsOn() && p.t >= 0 && S.teams[p.t] ? [TS(S.teams[p.t].s).n, S.teams[p.t].score] : ['', '']);
+      const head = ['Група', 'Прізвище та ім’я', 'Нік'].concat(teamsOn() ? ['Команда', 'Бали команди'] : []).concat(played ? ['Правильних', 'З питань'].concat(solo ? ['Очки'] : []) : []);
+      const lines = [head].concat(rows.map((x) => [x.r ? x.r.g : '', x.r ? x.r.n : '', x.p.nick].concat(teamsOn() ? tcol(x.p) : []).concat(played ? [x.p.right || 0, asked].concat(solo ? [x.p.score] : []) : [])));
       const tsv = lines.map((l) => l.map((c) => String(c).replace(/[\t\n]/g, ' ')).join('\t')).join('\n');
       try { await navigator.clipboard.writeText(tsv); toast('Скопійовано — встав у Google Таблицю 📋'); }
       catch (e) { toast('Не вдалося скопіювати 😕'); }
@@ -1832,7 +2161,7 @@ function openProfileSheet() {
 function newState(code) {
   return {
     app: 'kvizyka', code, v: 1, game: 0, phase: 'lobby',
-    settings: { mode: 'solo', vote: 'all', count: 15, timer: 30, advance: 'manual', cats: Object.keys(CATS) },
+    settings: { mode: 'solo', vote: 'all', count: 15, timer: 30, advance: 'manual', cats: Object.keys(CATS), capAt: 10 },
     players: {}, order: [], online: [], ban: [],
     caps: [], teams: [], draft: null,
     plan: [], mult: [], qi: 0, q: null, autoAt: 0, hold: false,
@@ -1966,6 +2295,45 @@ function allAnswered(s) {
   const on = onlineList();
   return on.length > 0 && on.every((p) => q.answers[p]);
 }
+/* --- конкурс капітанів: логіка ведучого --- */
+const SeenEst = {
+  list() { return store.get('seenEst', []); },
+  add(ids) { const f = new Set(ids); store.set('seenEst', this.list().filter((i) => !f.has(i)).concat(ids).slice(-Math.max(0, EST.length - CAPT_ROUNDS))); },
+};
+function wantCapt(s) {
+  const at = s.settings.capAt | 0;
+  return teamsOn() && at > 0 && !s.cxDone && EST.length >= CAPT_ROUNDS && s.qi + 1 === Math.min(at, s.plan.length);
+}
+function nextStep(s) { if (wantCapt(s)) startCapt(s); else advance(s); }
+function startCapt(s) {
+  const seen = new Set(SeenEst.list());
+  const all = EST.map((e, i) => i);
+  const ids = shuffle(all.filter((i) => !seen.has(i))).concat(shuffle(all.filter((i) => seen.has(i)))).slice(0, CAPT_ROUNDS);
+  SeenEst.add(ids);
+  s.cx = { ids, r: 0, st: 'intro', g: {}, res: null, tot: s.teams.map(() => 0), startAt: 0, endAt: 0, dur: CAPT_MS };
+  s.cxDone = true; s.phase = 'capt'; s.autoAt = 0; s.hold = false;
+}
+function closeCapt(s) {
+  const cx = s.cx, e = EST[cx.ids[cx.r]];
+  const dist = (v) => (e.log ? Math.abs(Math.log(v / e.a)) : Math.abs(v - e.a));
+  const res = Object.keys(cx.g).map((k) => ({ ti: +k, v: cx.g[k].v })).filter((r) => s.teams[r.ti]).map((r) => Object.assign(r, { d: dist(r.v) }));
+  res.sort((a, b) => a.d - b.d);
+  let place = 0;
+  res.forEach((r, k) => {
+    if (k > 0 && r.d > res[k - 1].d + 1e-9) place = k;   // однаково близькі ділять місце
+    r.place = place;
+    r.bull = Math.abs(r.v - e.a) <= Math.abs(e.a) * 0.05;
+    r.pts = (CAPT_PTS[place] || 0) + (r.bull ? CAPT_BULL : 0);
+    s.teams[r.ti].score += r.pts; cx.tot[r.ti] += r.pts;
+  });
+  cx.res = res; cx.st = 'show';
+}
+function capLastCall(s) {   // усі капітани відповіли — ще 3 с, щоб передумати
+  const cx = s.cx;
+  if (cx.allIn) return;
+  const live = s.teams.map((t, ti) => ti).filter((ti) => s.teams[ti].m.some(isOnline));
+  if (live.length && live.every((ti) => cx.g[ti])) { cx.allIn = true; cx.endAt = Math.min(cx.endAt, Date.now() + 3000); }
+}
 function advance(s) {
   if (s.qi + 1 >= s.plan.length) { s.phase = 'final'; return; }
   s.qi++;
@@ -1986,7 +2354,43 @@ function makeTeams(s, caps) {
   s.order.forEach((pid) => { s.players[pid].t = -1; });
   caps.forEach((cap, i) => joinTeam(s, cap, i));
 }
+/* --- «Змагання»: команди задає ведучий, кожна може бути прив'язана до груп --- */
+function freeStyle(s, from = -1) {   // наступна незайнята новорічна назва
+  const used = new Set(s.teams.map((t) => t.s));
+  for (let k = 1; k <= TEAM_STYLES.length; k++) { const i = (from + k + TEAM_STYLES.length) % TEAM_STYLES.length; if (!used.has(i)) return i; }
+  return -1;
+}
+const newTeam = (si) => ({ s: si, gids: [], gn: [], real: null, cap: null, m: [], score: 0, right: 0, fifty: false });
+function removeTeam(s, ti) {
+  s.teams.splice(ti, 1);
+  s.order.forEach((pid) => { const p = s.players[pid]; if (p.t === ti) { p.t = -1; p.ta = 0; } else if (p.t > ti) p.t--; });
+}
+const teamOfGid = (s, gid) => (gid ? s.teams.findIndex((t) => (t.gids || []).includes(gid)) : -1);
+// гравця, що обрав себе в списку групи, ставимо в команду цієї групи (якщо сам не обрав іншу)
+function placeByGroup(s, pid) {
+  const p = s.players[pid];
+  if (!p || (p.t >= 0 && !p.ta)) return;
+  const ti = teamOfGid(s, p.real && p.real.gid);
+  if (ti >= 0 && ti !== p.t) { joinTeam(s, pid, ti); p.ta = 1; }
+  else if (ti < 0 && p.t >= 0 && p.ta) { joinTeam(s, pid, -1); p.ta = 0; }
+}
+// капітан, якого ведучий наперед обрав зі списку групи: щойно зайде — сам опиняється в команді з короною
+function syncCaps(s) {
+  s.teams.forEach((t, ti) => {
+    const sid = t.real && t.real.sid; if (!sid) return;
+    const cands = s.order.filter((pid) => s.players[pid].real && s.players[pid].real.sid === sid);
+    const pid = cands.find(isOnline) || cands[0];
+    if (!pid) return;
+    if (s.players[pid].t !== ti) { joinTeam(s, pid, ti); s.players[pid].ta = 0; }
+    t.cap = pid;
+  });
+  fixTeams(s);
+}
 function fixTeams(s) {   // після видалення гравців: у кожної команди має бути капітан, порожні команди зникають
+  if (s.settings.mode === 'contest') {   // у «Змаганні» команди ведучого не зникають, навіть порожні
+    s.teams.forEach((t) => { t.m = t.m.filter((p) => s.players[p]); if (t.cap && !t.m.includes(t.cap)) t.cap = null; });
+    return;
+  }
   s.teams.forEach((t) => { t.m = t.m.filter((p) => s.players[p]); if (!t.m.includes(t.cap)) t.cap = t.m[0] || null; });
   if (s.teams.some((t) => !t.cap)) {
     const keep = s.teams.filter((t) => t.cap);
@@ -1995,6 +2399,14 @@ function fixTeams(s) {   // після видалення гравців: у к�
     keep.forEach((t, ti) => t.m.forEach((pid) => { s.players[pid].t = ti; }));
   }
   if (s.teams.length < 2 && s.phase !== 'draft') { s.teams = []; s.order.forEach((pid) => { s.players[pid].t = -1; }); }
+}
+// «Змагання»: чи вийде хоча б дві команди з гравцями (нікого не розподіляючи наперед)
+function contestReady(s) {
+  if (s.order.length < 2) { toast('Потрібно щонайменше двоє гравців'); return false; }
+  const filled = s.teams.filter((t) => t.m.length).length, empty = s.teams.length - filled;
+  const loose = s.order.filter((p) => s.players[p].t < 0).length;
+  if (filled + Math.min(empty, loose) < 2) { toast(s.teams.length < 2 ? 'Додай ще одну команду ➕' : 'Усі гравці в одній команді — переведи когось 👥'); return false; }
+  return true;
 }
 function draftPick(s, pid) {
   const ti = draftTurnTeam();
@@ -2018,7 +2430,18 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
     case 'settings': {
       if (!host || s.phase !== 'lobby') return false;
       const st = s.settings;
-      if (['solo', 'teams'].includes(a.mode)) st.mode = a.mode;
+      if (['solo'].concat(TEAM_MODES).includes(a.mode) && a.mode !== st.mode) {
+        if (st.mode === 'contest') s.ctSave = s.teams.map((t) => ({ s: t.s, gids: t.gids, gn: t.gn, real: t.real }));   // повернешся — налаштування команд на місці
+        st.mode = a.mode;
+        s.teams = []; s.caps = []; s.draft = null;
+        s.order.forEach((p) => { s.players[p].t = -1; s.players[p].ta = 0; });
+        if (a.mode === 'contest') {
+          s.teams = (s.ctSave && s.ctSave.length ? s.ctSave : [{ s: 0 }, { s: 1 }]).map((x) => Object.assign(newTeam(x.s), { gids: x.gids || [], gn: x.gn || [], real: x.real || null }));
+          s.order.forEach((p) => placeByGroup(s, p));
+          syncCaps(s);
+        }
+      }
+      if ([0, 5, 10].includes(a.capAt)) st.capAt = a.capAt;
       if (['all', 'captain'].includes(a.vote)) st.vote = a.vote;
       if (COUNTS.includes(a.count)) st.count = a.count;
       if (TIMERS.includes(a.timer)) st.timer = a.timer;
@@ -2071,11 +2494,72 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
       if (!host || !s.players[a.pid]) return false;
       const t = s.teams[s.players[a.pid].t]; if (!t) return false;
       t.cap = a.pid;
+      if (t.real && (!P(a.pid).real || P(a.pid).real.sid !== t.real.sid)) t.real = null;   // вибір ведучого руками важливіший за список
+      return true;
+    }
+    case 'uncap': {
+      if (!host || !s.players[a.pid]) return false;
+      const t = s.teams[s.players[a.pid].t]; if (!t || t.cap !== a.pid) return false;
+      t.cap = null; t.real = null;
+      return true;
+    }
+    case 'tAdd': {
+      if (!host || s.phase !== 'lobby' || s.settings.mode !== 'contest') return false;
+      const si = freeStyle(s); if (si < 0) return false;
+      s.teams.push(newTeam(si));
+      return true;
+    }
+    case 'tDel':
+      if (!host || s.phase !== 'lobby' || s.settings.mode !== 'contest' || !s.teams[a.t]) return false;
+      removeTeam(s, a.t);
+      return true;
+    case 'tName': {
+      if (!host || s.settings.mode !== 'contest' || !s.teams[a.t]) return false;
+      const si = freeStyle(s, s.teams[a.t].s); if (si < 0) return false;
+      s.teams[a.t].s = si;
+      return true;
+    }
+    case 'tGrp': {
+      if (!host || s.phase !== 'lobby' || s.settings.mode !== 'contest' || !s.teams[a.t]) return false;
+      const g = GROUPS && GROUPS.find((x) => x.id === a.g); if (!g) return false;
+      const t = s.teams[a.t];
+      if (t.gids.includes(g.id)) t.gids = t.gids.filter((x) => x !== g.id);
+      else { s.teams.forEach((x) => { x.gids = (x.gids || []).filter((y) => y !== g.id); }); t.gids.push(g.id); }
+      s.teams.forEach((x) => {
+        x.gn = GROUPS.filter((y) => x.gids.includes(y.id)).map((y) => y.name);
+        if (x.real && x.real.gid && !x.gids.includes(x.real.gid)) x.real = null;   // капітан з групи, яку відв'язали
+      });
+      s.order.forEach((p) => placeByGroup(s, p));
+      syncCaps(s);
+      return true;
+    }
+    case 'tCap': {
+      if (!host || s.phase !== 'lobby' || s.settings.mode !== 'contest' || !s.teams[a.t]) return false;
+      const t = s.teams[a.t];
+      const old = t.real && t.real.sid;
+      if (old && t.cap && P(t.cap).real && P(t.cap).real.sid === old) t.cap = null;
+      t.real = null;
+      if (a.sid) {
+        let found = null;
+        (GROUPS || []).forEach((g) => { if (!t.gids.includes(g.id)) return; const x = g.st.find((y) => y.id === a.sid); if (x) found = { sid: x.id, n: x.name, gid: g.id }; });
+        if (!found) return true;
+        s.teams.forEach((x) => { if (x.real && x.real.sid === found.sid) x.real = null; });
+        t.real = found;
+      }
+      syncCaps(s);
+      return true;
+    }
+    case 'team': {   // студент сам обирає команду (лише в лобі «Змагання»)
+      if (!pl || s.phase !== 'lobby' || s.settings.mode !== 'contest' || !s.teams[a.t]) return false;
+      if (s.teams.some((t, ti) => ti !== a.t && (t.cap === pid || (t.real && pl.real && t.real.sid === pl.real.sid)))) return false;   // капітан — зі своєю командою
+      joinTeam(s, pid, a.t); pl.ta = 0;
+      fixTeams(s);
       return true;
     }
     case 'move':
       if (!host || !s.players[a.pid] || !s.teams[a.t] || s.phase === 'draft') return false;
-      joinTeam(s, a.pid, a.t);
+      joinTeam(s, a.pid, a.t); s.players[a.pid].ta = 0;
+      s.teams.forEach((t) => { if (t.real && P(a.pid).real && t.real.sid === P(a.pid).real.sid) t.real = null; });   // переведеного руками не повертаємо назад
       fixTeams(s);
       return true;
     case 'kick': {
@@ -2094,10 +2578,16 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
     }
     case 'start': {
       if (!host || (s.phase !== 'lobby' && s.phase !== 'final')) return false;
-      const teams = s.settings.mode === 'teams';
+      const teams = TEAM_MODES.includes(s.settings.mode);
+      if (s.settings.mode === 'contest' && s.phase === 'lobby' && !contestReady(s)) return false;
       if (teams && s.teams.length < 2) { toast('Спершу сформуй команди 👥'); return false; }
       if (!teams && !onlineList().length) return false;
       if (teams) s.order.filter((p) => s.players[p].t < 0).forEach((p) => joinTeam(s, p, smallestTeam(s)));
+      if (s.settings.mode === 'contest') {
+        for (let ti = s.teams.length - 1; ti >= 0; ti--) if (!s.teams[ti].m.length) removeTeam(s, ti);
+        s.teams.forEach((t) => { if (!t.cap) t.cap = t.m.find(isOnline) || t.m[0]; });
+      }
+      s.cxDone = false; s.cx = null; s.cxSum = null;
       s.order.forEach((p) => Object.assign(s.players[p], { score: 0, fifty: false, right: 0, streak: 0, best: 0, fast: null }));
       s.teams.forEach((t) => Object.assign(t, { score: 0, right: 0, fifty: false }));
       s.game++;
@@ -2136,13 +2626,44 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
       s.q.fifty[key] = shuffle([0, 1, 2, 3].filter((i) => i !== c)).slice(0, 2);
       return true;
     }
+    case 'cxGo': {
+      if (!host || s.phase !== 'capt' || s.cx.st === 'ask') return false;
+      if (s.cx.st === 'show') { if (s.cx.r + 1 >= s.cx.ids.length) return false; s.cx.r++; }
+      const now = Date.now();
+      Object.assign(s.cx, { st: 'ask', startAt: now, endAt: now + CAPT_MS, dur: CAPT_MS, g: {}, res: null, allIn: false });
+      return true;
+    }
+    case 'cxClose':
+      if (!host || s.phase !== 'capt' || s.cx.st !== 'ask') return false;
+      closeCapt(s);
+      return true;
+    case 'cxEnd':
+      if (!host || s.phase !== 'capt') return false;
+      if (s.cx.st === 'ask') closeCapt(s);
+      s.cxSum = s.cx.tot; s.cx = null;
+      advance(s);
+      return true;
+    case 'cxGuess': {
+      if (!pl || s.phase !== 'capt' || s.cx.st !== 'ask') return false;
+      const team = s.teams[pl.t];
+      if (!team || !(team.cap === pid || !isOnline(team.cap))) return false;   // капітан не на зв'язку — відповідає будь-хто з команди
+      const now = Date.now();
+      if (now > s.cx.endAt + 1500) return false;
+      const e = EST[s.cx.ids[s.cx.r]], n = Math.max(1, Math.floor(+a.n || 1)), prev = s.cx.g[pl.t];
+      if (prev && !(n > prev.n)) return false;
+      let v = +a.v; if (!isFinite(v)) return false;
+      v = estClamp(e, v);
+      s.cx.g[pl.t] = { v, n, by: pid };
+      capLastCall(s);
+      return true;
+    }
     case 'close':
       if (!host || s.phase !== 'question') return false;
       closeQuestion(s);
       return true;
     case 'next':
       if (!host || s.phase !== 'reveal') return false;
-      advance(s);
+      nextStep(s);
       return true;
     case 'hold':
       if (!host || s.phase !== 'reveal') return false;
@@ -2150,20 +2671,22 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
       s.autoAt = s.hold ? 0 : Date.now() + REVEAL_MS;
       return true;
     case 'end':
-      if (!host || (s.phase !== 'question' && s.phase !== 'reveal')) return false;
+      if (!host || (s.phase !== 'question' && s.phase !== 'reveal' && s.phase !== 'capt')) return false;
       if (s.phase === 'question') closeQuestion(s);
+      if (s.phase === 'capt') { if (s.cx.st === 'ask') closeCapt(s); s.cxSum = s.cx.tot; s.cx = null; }
       s.plan = s.plan.slice(0, s.qi + 1);
       s.phase = 'final';
       return true;
     case 'lobby':
       if (!host) return false;
-      s.phase = 'lobby'; s.q = null; s.draft = null;
+      s.phase = 'lobby'; s.q = null; s.draft = null; s.cx = null;
       return true;
     case 'profile':
       if (!pl) return false;
       pl.nick = String(a.nick || '').slice(0, 16) || pl.nick;
       pl.avatar = a.avatar || pl.avatar;
       pl.real = realOf(a);
+      if (s.settings.mode === 'contest' && s.phase === 'lobby') { placeByGroup(s, pid); syncCaps(s); }
       return true;
   }
   return false;
@@ -2174,7 +2697,8 @@ function scheduleHost() {
   if (!IS_HOST || !S) return;
   let at = 0, fn = null;
   if (S.phase === 'question') { at = S.q.endAt + 400; fn = () => closeQuestion(S); }
-  else if (S.phase === 'reveal' && S.autoAt) { at = S.autoAt; fn = () => advance(S); }
+  else if (S.phase === 'reveal' && S.autoAt) { at = S.autoAt; fn = () => nextStep(S); }
+  else if (S.phase === 'capt' && S.cx && S.cx.st === 'ask') { at = S.cx.endAt + 300; fn = () => closeCapt(S); }
   else if (S.phase === 'draft' && S.draft) {
     at = S.draft.at;
     if (!isOnline(draftTurnPid())) at = Math.min(at, Date.now() + 4000);   // капітан не на зв’язку — довго не чекаємо
@@ -2183,7 +2707,7 @@ function scheduleHost() {
   if (!fn) return;
   const ph = S.phase, qi = S.qi, k = S.draft ? S.draft.k : 0;
   hostTimer = setTimeout(() => {
-    if (S && S.phase === ph && S.qi === qi && (!S.draft || S.draft.k === k)) { fn(); commit(); }
+    if (S && S.phase === ph && S.qi === qi && (!S.draft || S.draft.k === k) && (ph !== 'capt' || (S.cx && S.cx.st === 'ask'))) { fn(); commit(); }
   }, Math.max(0, at - Date.now()));
 }
 function setOnline() {   // хто зараз на зв’язку (ведучий — не гравець, але теж у списку)
@@ -2296,6 +2820,7 @@ const Net = {
     if (!this.conns.delete(pid)) return;
     if (S && setOnline()) {
       if (S.phase === 'question') lastCall(S);
+      if (S.phase === 'capt' && S.cx && S.cx.st === 'ask') capLastCall(S);
       commit();
     }
   },
@@ -2310,8 +2835,12 @@ const Net = {
     if (!known) {
       S.players[pid] = newPlayer(d.profile); S.order.push(pid);
       // запізнився, коли команди вже є, — у найменшу команду (під час драфту — у «вільні»)
-      if (S.teams.length && S.phase !== 'draft') joinTeam(S, pid, smallestTeam(S));
+      if (S.settings.mode === 'contest') {   // «Змагання»: у команду своєї групи; в лобі можна й без команди — обере сам
+        placeByGroup(S, pid);
+        if (S.players[pid].t < 0 && S.phase !== 'lobby' && S.teams.length) joinTeam(S, pid, smallestTeam(S));
+      } else if (S.teams.length && S.phase !== 'draft') joinTeam(S, pid, smallestTeam(S));
     } else { S.players[pid].nick = String(d.profile.nick || S.players[pid].nick).slice(0, 16); S.players[pid].avatar = d.profile.avatar || S.players[pid].avatar; S.players[pid].real = realOf(d.profile); }
+    if (S.settings.mode === 'contest' && S.phase === 'lobby') { placeByGroup(S, pid); syncCaps(S); }
     setOnline();
     commit();
     this.sendTo(pid, { t: 'state', s: pubState() });
