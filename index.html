@@ -436,7 +436,7 @@ button.pchip{cursor:pointer}
 .confetti{position:absolute;top:40%;left:50%;font-size:26px;will-change:transform,opacity}
 
 /* ---------- ВЕДУЧИЙ: великий екран ---------- */
-body.host #app{max-width:1500px;padding:calc(env(safe-area-inset-top) + 34px) clamp(14px,2.2vw,36px) 14vh}
+body.host #app{max-width:1880px;padding:calc(env(safe-area-inset-top) + 34px) clamp(14px,2.2vw,36px) 14vh}
 body.host .hills{height:15vh}
 body.host .sheet-body{max-width:560px}
 .hgrid{display:grid;grid-template-columns:minmax(300px,0.8fr) 1.2fr;gap:clamp(14px,1.8vw,28px);align-items:start}
@@ -535,6 +535,57 @@ body.host .pod.p3 .col{height:clamp(60px,10vh,110px)}
   .hopts{grid-template-columns:1fr}
   .setgrid{grid-template-columns:1fr}
 }
+
+/* ---------- проектор: усе крупніше й контрастніше (лише екран ведучого) ---------- */
+body.host{--muted:#b9c8e8}
+body.host .lbl{font-size:clamp(12px,min(1vw,1.9vh),17px)}
+body.host .hq-top .cat{font-size:clamp(17px,min(1.6vw,3vh),28px)}
+body.host .hq-top .tag{font-size:clamp(11px,min(1vw,1.9vh),17px)}
+body.host .hq-top .diff{font-size:clamp(18px,min(1.7vw,3.2vh),30px)}
+body.host .hq-text{font-size:clamp(26px,min(3.4vw,6.4vh),66px)}
+body.host .hopt{font-size:clamp(18px,min(2.3vw,4.3vh),44px);min-height:clamp(70px,14vh,170px)}
+body.host .hopt .let{width:clamp(40px,min(3.4vw,6.4vh),66px);height:clamp(40px,min(3.4vw,6.4vh),66px)}
+body.host .ring{width:clamp(110px,min(12vw,22vh),210px)}
+body.host .ring .num{font-size:clamp(34px,min(4vw,7.4vh),72px)}
+body.host .anscount{font-size:clamp(17px,min(1.6vw,3vh),28px)}
+body.host .tstat span{font-size:clamp(14px,min(1.3vw,2.5vh),22px);padding:6px 14px}
+body.host .hrev .hq-text{font-size:clamp(20px,min(2.4vw,4.5vh),42px)}
+body.host .hrev .hopt{font-size:clamp(16px,min(1.9vw,3.5vh),32px);min-height:0}
+body.host .hrev .factbox .fact-text{font-size:clamp(15px,min(1.6vw,3vh),28px)}
+body.host .lrow{min-height:clamp(46px,7vh,76px);font-size:clamp(16px,min(1.6vw,3vh),28px)}
+body.host .lrow .pts{font-size:clamp(18px,min(1.9vw,3.6vh),34px)}
+body.host .lrow .te{font-size:1.35em}
+body.host .lrow .gain{font-size:.8em}
+body.host .award{font-size:clamp(14px,min(1.4vw,2.6vh),24px)}
+body.host .hintro .i-name{font-size:clamp(36px,min(5vw,9vh),96px)}
+body.host .scale:not(.compact){height:calc(84px + var(--rows,1) * 66px);margin-top:54px}
+body.host .scale:not(.compact) .mk{bottom:calc(50px + var(--row) * 66px)}
+body.host .scale:not(.compact) .mk .me{width:clamp(36px,min(3.2vw,6vh),58px);height:clamp(36px,min(3.2vw,6vh),58px);font-size:clamp(20px,min(1.9vw,3.6vh),32px)}
+body.host .scale:not(.compact) .mk .mv{font-size:clamp(12px,min(1.2vw,2.3vh),21px)}
+body.host .scale:not(.compact) .tick{font-size:clamp(12px,min(1.1vw,2.1vh),19px)}
+body.host .scale:not(.compact) .ansl .av{font-size:clamp(15px,min(1.6vw,3vh),28px)}
+body.host .qrcard h2{font-size:clamp(20px,min(2.2vw,4vh),40px)}
+body.host .bigcode{font-size:clamp(34px,min(4vw,7.5vh),76px)}
+/* «Вигляд для залу» в лобі: ховаємо налаштування, лишаємо QR і команди великими */
+.showhint{display:none}
+body.hshow .setcard,body.hshow #capHint,body.hshow .cteam .gchips.mini,body.hshow .cteam .capsel,body.hshow .cteam .chip.mini,body.hshow .addteam,body.hshow .capline.muted{display:none}
+body.hshow .showhint{display:block;font-size:clamp(16px,min(1.5vw,2.8vh),26px);font-weight:800;color:var(--cream);background:var(--well);border-radius:16px;padding:10px 14px;line-height:1.35}
+body.hshow .hgrid{grid-template-columns:minmax(320px,0.85fr) 1.4fr}
+body.hshow .qrbox{width:min(100%,clamp(240px,48vh,520px))}
+body.hshow .cteams{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+body.hshow .team{padding:14px;gap:12px}
+body.hshow .team-h{font-size:clamp(18px,min(1.8vw,3.4vh),32px)}
+body.hshow .team-h .te{font-size:1.5em}
+body.hshow .team-h .tn{white-space:normal;overflow:visible;line-height:1.25}
+#btnShow{order:1}
+.hact .hint{order:2}
+body.hshow .qrbox{width:min(100%,clamp(220px,42vh,500px))}
+body.hshow .team-h .tc{font-size:.55em}
+body.hshow .tgrp{display:inline-block;font-size:.62em;color:var(--ink);background:var(--tc);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+body.hshow .team .pchip{font-size:clamp(14px,min(1.25vw,2.4vh),21px)}
+body.hshow .team .pchip .nm{max-width:220px}
+body.hshow .capline{font-size:clamp(15px,min(1.3vw,2.5vh),22px)}
+body.hshow .hcount{font-size:clamp(20px,min(2vw,3.8vh),36px)}
 /* ---------- телефон ---------- */
 @media (max-height:740px){
   body:not(.host) .qtext{font-size:16px}
@@ -940,6 +991,7 @@ let ME_PROFILE = store.get('profile', null);
 let PID = store.get('pid', null);
 if (!PID) { PID = randomCode(12); store.set('pid', PID); }
 let IS_HOST = false;
+let HSHOW = store.get('hshow', false);   // ведучий: «вигляд для залу» в лобі (без налаштувань)
 let CODE = null, S = null, VIEW = null, lastStageKey = null;
 const P = (pid) => (S && S.players[pid]) || { nick: '…', avatar: {}, score: 0, t: -1 };
 const nickOf = (pid) => esc(P(pid).nick);
@@ -1182,6 +1234,7 @@ setInterval(() => { if (VIEW === 'connect' && CODE) renderConnect(); }, 1000);
    ========================================================= */
 function renderRoom() {
   setRole(IS_HOST);
+  document.body.classList.toggle('hshow', IS_HOST && HSHOW && S.phase === 'lobby');
   const first = show('room');
   renderTop();
   renderBanner();
@@ -1311,11 +1364,12 @@ function hostLobby(st) {
     <div class="card qrcard"><h2>Скануй і заходь 📱</h2>
       <div class="qrbox" id="qrBox">${qrSVG(joinURL())}</div>
       <div class="joinurl">або відкрий <b>${esc(shortURL())}</b><br>і введи код</div>
-      <div class="bigcode">${esc(CODE.toUpperCase())}</div></div>
+      <div class="bigcode">${esc(CODE.toUpperCase())}</div>
+      <div class="showhint">${contest ? '🎓 Обери свою групу й себе в списку — команда підбереться сама' : '🎓 Обери групу й себе в списку, щоб бали зарахувались тобі'}</div></div>
     <div class="screen" style="gap:14px">
       <div class="card"><div class="hbar"><div class="hcount grow">👥 У грі: <b id="pCount">0</b></div><span class="hint" id="capHint"></span></div>
         <div style="height:10px"></div><div id="pBox"></div></div>
-      <div class="card"><div class="setgrid">
+      <div class="card setcard"><div class="setgrid">
         <div class="wide"><span class="lbl">Режим</span>${seg('setMode', [['solo', '🙋 Кожен сам за себе'], ['teams', '👥 Команди з драфтом'], ['contest', '🏆 Змагання груп', 'команди задаю я']], s.mode)}</div>
         ${teams ? `<div class="wide"><span class="lbl">Хто відповідає за команду</span>${seg('setVote', [['all', '🗳️ Голосують усі', 'більшість; нічия — за капітаном'], ['captain', '👑 Лише капітан', 'інші радять']], s.vote)}</div>
         <div class="wide"><span class="lbl">Конкурс капітанів</span>${seg('setCapt', [[0, 'без конкурсу'], [5, 'після 5-го питання'], [10, 'після 10-го питання']], s.capAt || 0)}</div>` : ''}
@@ -1414,10 +1468,12 @@ function patchHostLobby() {
   else if (!S.teams.length) act = `<button class="btn gold" id="btnDraft" ${S.caps.length < 2 ? 'disabled' : ''}>🎲 Почати драфт</button><button class="btn ghost small" id="btnAuto" ${S.order.length < 2 ? 'disabled' : ''}>⚡ Випадкові команди</button>
     <p class="hint">${S.caps.length < 2 ? 'Признач щонайменше двох капітанів — або розкидай усіх у випадкові команди' : `Капітани по черзі (у випадковому порядку) вибиратимуть собі гравців`}</p>`;
   else act = `<button class="btn green" id="btnStart">▶ Почати гру</button><button class="btn ghost small" id="btnRedraft">🔁 Перерозподілити</button>`;
+  act += `<button class="btn ghost small" id="btnShow" style="flex:0 1 auto">${HSHOW ? '⚙️ Налаштування' : '📺 Вигляд для залу'}</button>`;
   const ha = $('#hAct', st);
   if (ha.dataset.h !== act) {
     ha.dataset.h = act; ha.innerHTML = act;
     const b = (id, fn) => { const x = $('#' + id, ha); if (x) x.onclick = fn; };
+    b('btnShow', () => { HSHOW = !HSHOW; store.set('hshow', HSHOW); window.scrollTo({ top: 0 }); renderRoom(); });
     b('btnStart', () => dispatch({ k: 'start' }));
     b('btnDraft', () => dispatch({ k: 'draft' }));
     b('btnAuto', () => openSheet(`<h3>⚡ Випадкові команди</h3><p class="muted" style="margin:0">На скільки команд розділити гравців? Капітанів виберемо навмання.</p>
