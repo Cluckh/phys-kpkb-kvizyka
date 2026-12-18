@@ -2959,7 +2959,11 @@ function boot() {
   if (S && S.code !== code) S = null;
   // Автоматично заходимо лише ведучого і того, хто вже є в цій грі (оновив сторінку посеред гри).
   // Новий вхід за QR чи кодом завжди через екран входу: там студент обирає групу й себе.
-  if (IS_HOST || (ME_PROFILE && S && S.players && S.players[PID])) enterRoom();
+  // Хто вже в грі, але ще не обрав себе зі списку й заходить знову (не оновлення сторінки) — теж через екран входу.
+  const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  const reload = !!nav && nav.type === 'reload' && !j;
+  const known = !!(ME_PROFILE && S && S.players && S.players[PID]);
+  if (IS_HOST || (known && (reload || (realOf(ME_PROFILE) || {}).n || (S.phase && S.phase !== 'lobby')))) enterRoom();
   else { loadGroups(); renderHome(); }
 }
 window.addEventListener('hashchange', boot);

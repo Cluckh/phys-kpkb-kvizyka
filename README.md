@@ -4,7 +4,7 @@
 
 - Сайт: https://cluckh.github.io/phys-kpkb-kvizyka/
 - Коротке посилання: https://phys-kpkb.github.io/kviz
-- Питання: `questions.js`
+- Питання: `questions.js` (категорії вмикаються в лобі, серед них «Фізика свят», «Ерудит», «Астрономія»)
 
 Раніше жила в `Cluckh/destiny/kvizyka` (історію збережено).
 
