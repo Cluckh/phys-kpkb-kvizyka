@@ -1139,11 +1139,12 @@ function hostedGames() {
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (!k || !k.startsWith('kv:state:')) continue;
-      const code = k.slice(9);
-      if (!store.get('hosted:' + code, false)) continue;
-      const st = store.get('state:' + code, null);
-      if (st && st.players && st.order && st.order.length) out.push({ code, state: st });
+      const m = k && k.match(/^kv:(state|arch):(.+)$/); if (!m) continue;
+      const code = m[2], arch = m[1] === 'arch';
+      const host = arch || !!store.get('hosted:' + code, false);   // на телефоні студента теж є підсумок гри, лише без прізвищ
+      if (!arch && store.get('arch:' + code, null)) continue;
+      const st = store.get(m[1] + ':' + code, null);
+      if (st && st.players && st.order && st.order.length) out.push({ code, host, closed: arch, state: st });
     }
   } catch (e) {}
   return out;
@@ -1178,7 +1179,7 @@ function renderHome() {
       <div class="or">ведучому</div>
       <button class="btn ice" id="btnHost">🎓 Створити гру (я ведучий)</button>
       ${canBack ? `<button class="btn ghost small" id="btnBackHost">↩ Повернутися до своєї гри · ${esc(last.toUpperCase())}</button>` : ''}
-      ${hostedGames().length ? `<button class="btn ghost small" id="btnExport">💾 Зберегти результати ігор з цього пристрою (${hostedGames().length})</button>` : ''}`;
+      ${hostedGames().length ? `<button class="btn ghost small" id="btnExport">💾 Зберегти результати ігор з цього пристрою (${hostedGames().length})</button>` : ''}`;   // і ведучому, і студенту
     const go = () => {
       const c = $('#codeIn', el).value.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (c.length < 4) { toast('Введи код із екрана ведучого 🙂'); return; }
@@ -2184,7 +2185,7 @@ function openMenu() {
       $('#mClose', b).onclick = () => {
         if (!confirm('Закрити кімнату? Студенти побачать, що гру завершено.')) return;
         closeSheet(); Net.broadcast({ t: 'bye' });
-        store.del('hosted:' + CODE); store.del('state:' + CODE);
+        store.set('arch:' + CODE, S); store.del('hosted:' + CODE); store.del('state:' + CODE);   // результати лишаються в архіві для «Зберегти результати»
         setTimeout(leaveRoom, 400);
       };
     });
@@ -2665,6 +2666,7 @@ function hostAct(pid, a) {   // повертає true, якщо стан змі�
     }
     case 'start': {
       if (!host || (s.phase !== 'lobby' && s.phase !== 'final')) return false;
+      if (s.phase === 'final' && s.plan.length) store.set('arch:' + CODE + '-' + s.game, s);   // «Ще одна гра» не затирає підсумок попередньої
       const teams = TEAM_MODES.includes(s.settings.mode);
       if (s.settings.mode === 'contest' && s.phase === 'lobby' && !contestReady(s)) return false;
       if (teams && s.teams.length < 2) { toast('Спершу сформуй команди 👥'); return false; }
