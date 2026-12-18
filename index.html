@@ -1133,6 +1133,33 @@ function setRole(host) {
 const logoHTML = (compact) => `<div class="logo ${compact ? 'compact' : ''}"><div class="logo-badge">${LOGO_SVG}</div><div class="pre">Новорічна</div><h1>Квізи<span>ка</span></h1>
   <p class="muted">Вікторина з фізики: механіка, молекулярна фізика й трохи новорічної магії.</p></div>`;
 
+/* ---------- експорт: усі ігри, які вів цей браузер, — одним файлом (для звітів і відео) ---------- */
+function hostedGames() {
+  const out = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('kv:state:')) continue;
+      const code = k.slice(9);
+      if (!store.get('hosted:' + code, false)) continue;
+      const st = store.get('state:' + code, null);
+      if (st && st.players && st.order && st.order.length) out.push({ code, state: st });
+    }
+  } catch (e) {}
+  return out;
+}
+function exportGames() {
+  if (IS_HOST && S && CODE) store.set('state:' + CODE, S);   // поточна гра — найсвіжіша
+  const games = hostedGames();
+  if (!games.length) { toast('На цьому пристрої ще немає ігор 🙂'); return; }
+  const blob = new Blob([JSON.stringify({ app: 'kvizyka', exported: new Date().toISOString(), games }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kvizyka-rezultaty-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast(`Збережено ${games.length} ${plural(games.length, 'гру', 'гри', 'ігор')} у Завантаження 💾`);
+}
 function renderHome() {
   setRole(false);
   show('home');
@@ -1150,7 +1177,8 @@ function renderHome() {
       <p class="hint center">Або просто відскануй QR-код з екрана камерою телефона 📷</p>
       <div class="or">ведучому</div>
       <button class="btn ice" id="btnHost">🎓 Створити гру (я ведучий)</button>
-      ${canBack ? `<button class="btn ghost small" id="btnBackHost">↩ Повернутися до своєї гри · ${esc(last.toUpperCase())}</button>` : ''}`;
+      ${canBack ? `<button class="btn ghost small" id="btnBackHost">↩ Повернутися до своєї гри · ${esc(last.toUpperCase())}</button>` : ''}
+      ${hostedGames().length ? `<button class="btn ghost small" id="btnExport">💾 Зберегти результати ігор з цього пристрою (${hostedGames().length})</button>` : ''}`;
     const go = () => {
       const c = $('#codeIn', el).value.toLowerCase().replace(/[^a-z0-9]/g, '');
       if (c.length < 4) { toast('Введи код із екрана ведучого 🙂'); return; }
@@ -1159,6 +1187,7 @@ function renderHome() {
     $('#btnCode', el).onclick = go;
     $('#codeIn', el).addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
     $('#btnHost', el).onclick = createRoom;
+    const ex = $('#btnExport', el); if (ex) ex.onclick = exportGames;
     const bb = $('#btnBackHost', el);
     if (bb) bb.onclick = () => { location.hash = '#r=' + last; };
     return;
@@ -2140,12 +2169,14 @@ function openMenu() {
     openSheet(`<h3>Меню ведучого</h3>
       <button class="btn ice" id="mQR">📱 Показати QR-код</button>
       ${S.order.length ? '<button class="btn ghost" id="mWho">📋 Хто є хто · для журналу</button>' : ''}
+      <button class="btn ghost small" id="mExport">💾 Зберегти результати у файл</button>
       <div class="row"><button class="btn ghost small" id="mMusic">${Sound.musicOn ? '🎵 Музика: так' : '🔇 Музика: ні'}</button><button class="btn ghost small" id="mSfx">${Sound.sfxOn ? '🔔 Звуки: так' : '🔕 Звуки: ні'}</button></div>
       ${inGame ? '<button class="btn ghost" id="mEnd">🏁 Завершити гру й показати результати</button>' : ''}
       ${S.phase !== 'lobby' ? '<button class="btn ghost" id="mLobby">⚙️ Повернутися до налаштувань</button>' : ''}
       <button class="btn ghost" id="mClose">🚪 Закрити кімнату</button>`, (b) => {
       $('#mQR', b).onclick = showQRSheet;
       const who = $('#mWho', b); if (who) who.onclick = openWhoSheet;
+      $('#mExport', b).onclick = exportGames;
       $('#mMusic', b).onclick = (e) => { Sound.init(); Sound.setMusic(!Sound.musicOn); store.set('musicH', Sound.musicOn); e.currentTarget.textContent = Sound.musicOn ? '🎵 Музика: так' : '🔇 Музика: ні'; renderTop(); };
       $('#mSfx', b).onclick = (e) => { Sound.sfxOn = !Sound.sfxOn; store.set('sfx', Sound.sfxOn); e.currentTarget.textContent = Sound.sfxOn ? '🔔 Звуки: так' : '🔕 Звуки: ні'; };
       const end = $('#mEnd', b); if (end) end.onclick = () => { if (confirm('Завершити гру й показати результати?')) { closeSheet(); dispatch({ k: 'end' }); } };
